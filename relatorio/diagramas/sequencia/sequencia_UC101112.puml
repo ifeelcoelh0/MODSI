@@ -1,0 +1,125 @@
+@startuml Diagrama de Sequencia — UC10 Inscricao, UC11 Pagamento, UC13 Bilhete QR
+
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantPadding 20
+skinparam BoxPadding 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+skinparam actor {
+  BackgroundColor #FEFEFE
+  BorderColor #333333
+}
+skinparam participant {
+  BackgroundColor #FEFEFE
+  BorderColor #333333
+}
+skinparam ArrowColor #333333
+skinparam SequenceLifeLineBorderColor #999999
+skinparam SequenceDividerBorderColor #333333
+skinparam SequenceDividerBackgroundColor #EEEEEE
+skinparam SequenceGroupBodyBackgroundColor #FAFAFA
+skinparam NoteBackgroundColor #FFFACD
+skinparam NoteBorderColor #CCAA00
+
+title Diagrama de Sequencia — UC10 Inscricao, UC11 Pagamento e UC13 Bilhete QR
+
+actor "Participante" as P
+participant "Browser\n(Frontend)" as B
+participant "App\n(Router + Controller)" as C
+participant "Inscricao\n(Model)" as M
+database "Base de Dados\n(MariaDB)" as DB
+
+== UC10 — Inscrever-se num Festival ==
+
+P -> B : Acede a pagina do festival
+B -> C : GET /festivais/ver?id=X
+C -> DB : SELECT festival, estado, datas, capacidade
+DB --> C : dados do festival
+C --> B : render vista festivais/ver
+B --> P : Pagina do festival com botao "Inscrever"
+
+P -> B : Clica em "Inscrever"
+B -> C : POST /participante/inscrever\n(id_festival, csrf_token)
+note over C : exigirPerfil(PARTICIPANTE)\nValida token CSRF
+C -> M : inscrever(id_utilizador, id_festival)
+activate M
+M -> DB : BEGIN TRANSACTION
+M -> DB : SELECT festival FOR UPDATE\n(valida estado, datas, capacidade)
+DB --> M : publicado, datas validas, lotacao disponivel
+M -> DB : SELECT COUNT inscricoes ativas\ndo participante no festival
+DB --> M : 0 (sem duplicado)
+M -> DB : INSERT inscricao\n(estado='pendente', valor=preco)
+DB --> M : id_inscricao
+M -> DB : COMMIT
+DB --> M : OK
+M --> C : id_inscricao
+deactivate M
+C --> B : redirect /participante/pagar?id=id_inscricao
+B --> P : Flash "Inscricao criada com sucesso"
+
+== UC11 — Pagamento Simulado ==
+
+B -> C : GET /participante/pagar?id=id_inscricao
+C -> M : doParticipantePorId(id, id_utilizador)
+M -> DB : SELECT vw_inscricoes_detalhe\n(id_inscricao, id_participante)
+DB --> M : inscricao (estado='pendente')
+M --> C : inscricao + tentativas anteriores
+C --> B : render vista participante/pagar
+B --> P : Formulario de pagamento\n(metodo: cartao / MBWay / Multibanco)
+
+P -> B : Preenche metodo e submete
+B -> C : POST /participante/pagar\n(metodo, csrf_token)
+C -> M : pagar(id, id_utilizador, metodo, aprovado=true)
+activate M
+M -> DB : BEGIN TRANSACTION
+M -> DB : SELECT festival FOR UPDATE (capacidade)
+M -> DB : SELECT inscricao FOR UPDATE\n(valida estado='pendente')
+DB --> M : pendente, lotacao disponivel
+M -> DB : INSERT pagamento\n(metodo, resultado='aprovado', valor)
+DB --> M : OK
+
+alt Pagamento aprovado
+
+    M -> DB : UPDATE inscricao\nSET estado='confirmada', confirmada_em=NOW()
+    DB --> M : OK
+    M -> DB : INSERT bilhete\n(codigo_qr=bin2hex(random_bytes(32)))
+    DB --> M : OK
+    M -> DB : COMMIT
+    DB --> M : OK
+    M --> C : true (aprovado)
+    deactivate M
+    C --> B : redirect /participante/bilhete?id=id_inscricao
+    B --> P : Flash "Pagamento aprovado"
+
+else Pagamento recusado
+
+    M -> DB : COMMIT
+    DB --> M : OK
+    M --> C : false (recusado)
+    deactivate M
+    C --> B : redirect /participante/pagar?id=id_inscricao
+    B --> P : Flash "Pagamento recusado"
+
+end
+
+== UC13 — Visualizar Bilhete com Codigo QR ==
+
+B -> C : GET /participante/bilhete?id=id_inscricao
+C -> M : doParticipantePorId(id, id_utilizador)
+M -> DB : SELECT vw_inscricoes_detalhe\n(id_inscricao, id_participante)
+DB --> M : estado='confirmada', codigo_qr,\nrevogado_em=NULL
+M --> C : dados do bilhete
+note over C : Gera URL de validacao:\nurl_absoluta('staff/ler', ['c' => codigo_qr])
+C --> B : render vista participante/bilhete\n(conteudoQr = URL de validacao)
+B -> B : qrcodejs gera imagem QR\ncom a URL de validacao
+B --> P : Bilhete digital com codigo QR\ne codigo manual (12 hex chars)
+
+note over P, DB
+  O codigo QR codifica a URL de validacao do Staff.
+  Lido por qualquer camera, abre /staff/ler?c=<codigo_qr>
+  onde o Staff regista a entrada (UC20 + UC21).
+end note
+
+@enduml
