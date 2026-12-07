@@ -1,0 +1,135 @@
+@startuml Arquitetura Completa — Plataforma de Gestao de Festivais
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam componentStyle rectangle
+skinparam ArrowColor #333333
+skinparam packageBackgroundColor #FEFEFE
+skinparam linetype ortho
+top to bottom direction
+
+title Diagrama de Arquitetura (completo) — Plataforma de Gestao de Festivais
+
+package "Cliente (Browser)" #DBEAFE {
+    actor "Utilizador" as U
+    component "Bootstrap 5\n(HTML + CSS)" as BS
+    component "assets/js/app.js\n(AJAX - filtros de festivais)" as JS
+    component "qrcodejs\n(gerar QR - UC13)" as QR1
+    component "html5-qrcode\n(ler QR - UC20)" as QR2
+}
+
+package "Servidor Web (Apache / PHP 8)" #DCFCE7 {
+
+    component "index.php\n(Front Controller)" as FC
+
+    package "app/core" #F0FDF4 {
+        component "App.php\n(Router)" as APP
+        component "Controller.php\n(base abstrata)" as BASE_C
+        component "Model.php\n(base abstrata)" as BASE_M
+        component "Auth.php\n(sessao e perfis)" as AUTH
+        component "Csrf.php\n(tokens CSRF)" as CSRF
+        component "Lang.php\n(PT / EN)" as LANG
+        component "Database.php\n(PDO singleton)" as DB2
+        component "Validacao.php" as VAL
+        component "NegocioException.php" as NEG
+        component "helpers.php\n(e, t, flash, url...)" as HLP
+    }
+
+    package "app/controllers" #F0FDF4 {
+        component "FestivaisController" as C1
+        component "AuthController" as C2
+        component "ParticipanteController" as C3
+        component "OrganizadorController" as C4
+        component "StaffController" as C5
+        component "AdminController" as C6
+        component "PerfilController" as C7
+    }
+
+    package "app/models" #F0FDF4 {
+        component "Festival" as M1
+        component "FestivalGestao" as M2
+        component "Inscricao" as M3
+        component "Programacao" as M4
+        component "Utilizador" as M5
+        component "Administracao" as M6
+        component "Entrada" as M7
+    }
+
+    package "app/views" #F0FDF4 {
+        component "layout/layout.php" as V1
+        component "festivais / participante\norganizador / staff / admin" as V2
+    }
+}
+
+package "Base de Dados (MariaDB)" #FEF9C3 {
+    database "12 Tabelas\n(festival, inscricao, bilhete,\npagamento, utilizador, ...)" as T
+    database "6 Vistas\n(vw_ocupacao_festival,\nvw_inscricoes_detalhe, ...)" as VW
+}
+
+' --- Fluxo principal ---
+U --> FC : "HTTP Request  ?r=controlador/acao"
+FC --> APP
+APP --> C1
+APP --> C2
+APP --> C3
+APP --> C4
+APP --> C5
+APP --> C6
+APP --> C7
+
+' --- Controllers herdam Controller.php ---
+BASE_C <|-- C1
+BASE_C <|-- C2
+BASE_C <|-- C3
+BASE_C <|-- C4
+BASE_C <|-- C5
+BASE_C <|-- C6
+BASE_C <|-- C7
+
+' --- Models herdam Model.php ---
+BASE_M <|-- M1
+BASE_M <|-- M2
+BASE_M <|-- M3
+BASE_M <|-- M4
+BASE_M <|-- M5
+BASE_M <|-- M6
+BASE_M <|-- M7
+
+' --- Dependencias do core ---
+BASE_C --> AUTH : "exigirPerfil()"
+BASE_C --> CSRF : "csrf_campo()"
+BASE_C --> HLP  : "flash, redirecionar..."
+BASE_M --> DB2  : "pdo()"
+DB2    --> T    : "PDO / utf8mb4"
+DB2    --> VW   : "PDO / utf8mb4"
+HLP    --> LANG : "t('chave')"
+C3     --> VAL  : "Validacao::dataHora()"
+C4     --> VAL
+M2     --> NEG  : "throw NegocioException"
+M3     --> NEG
+
+' --- Controllers -> Models ---
+C1 --> M1
+C3 --> M3
+C4 --> M2
+C4 --> M4
+C5 --> M7
+C6 --> M6
+C7 --> M5
+
+' --- Controllers -> Views ---
+C1 --> V2
+C3 --> V2
+C4 --> V2
+C5 --> V2
+C6 --> V2
+V2 --> V1
+V1 --> U : "HTTP Response (HTML)"
+
+' --- Libs cliente ---
+BS  ..> U : CDN
+QR1 ..> U : CDN
+QR2 ..> U : CDN
+JS  ..> U : assets/js
+
+@enduml

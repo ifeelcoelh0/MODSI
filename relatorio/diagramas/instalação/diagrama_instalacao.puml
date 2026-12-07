@@ -1,0 +1,59 @@
+@startuml Diagrama de Instalacao — Plataforma de Gestao de Festivais
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam ArrowColor #030202
+skinparam NodeBackgroundColor #FEFEFE
+skinparam NodeBorderColor #333333
+
+title Diagrama de Instalacao — Plataforma de Gestao de Festivais
+
+node "Maquina do Utilizador" #DBEAFE {
+    [Navegador Web\n(Chrome, Firefox, Safari...)] as BROWSER
+}
+
+node "Servidor Web" #DCFCE7 {
+    node "Apache HTTP Server" #F0FDF4 {
+        [mod_php\n(PHP 8)] as PHP
+        file ".htaccess\nDirectoryIndex index.php" as HTA
+        folder "festivais/\n(DocumentRoot)" as DOCROOT {
+            [index.php\n(Front Controller)] as FC
+            folder "app/" as APP {
+                [core / controllers\nmodels / views / lang] as MVC
+            }
+            folder "assets/" as ASSETS {
+                [CSS · JS · QR libs] as STATIC
+            }
+        }
+    }
+
+    node "MariaDB / MySQL 8" #FEF9C3 {
+        database "festivais\n(utf8mb4)" as DB {
+            [12 tabelas + 6 vistas] as TABLES
+        }
+    }
+}
+
+BROWSER --> PHP       : "HTTPS\nGET/POST ?r=controlador/acao"
+PHP     -right-> FC        : "spl_autoload\ncarrega classes"
+FC      --> MVC       : "instancia Controller\nchama acao()"
+MVC     ---> DB        : "PDO\nmysql://localhost:3306/festivais"
+MVC     --> BROWSER   : "HTML renderizado\n(layout.php)"
+BROWSER --> STATIC    : "HTTP\nassets estaticos"
+
+note right of DB
+  config.php (nao vai para o Git):
+  DB_HOST = localhost
+  DB_PORT = 3306
+  DB_NAME = festivais
+  DB_USER / DB_PASS
+end note
+
+note bottom of BROWSER
+  Requer JavaScript ativado
+  para AJAX (filtros) e QR Code
+  (qrcodejs / html5-qrcode CDN)
+end note
+
+@enduml

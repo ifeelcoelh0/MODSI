@@ -1,0 +1,54 @@
+@startuml Arquitetura — Plataforma de Gestao de Festivais (Relatorio)
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam componentStyle rectangle
+skinparam ArrowColor #333333
+skinparam packageBackgroundColor #FEFEFE
+skinparam linetype ortho
+top to bottom direction
+
+title Diagrama de Arquitetura — Plataforma de Gestao de Festivais
+
+package "Cliente (Browser)" #DBEAFE {
+    actor "Utilizador" as U
+    component "Bootstrap 5  |  app.js (AJAX)  |  qrcodejs  |  html5-qrcode" as CLIENT_LIBS
+}
+
+package "Servidor Web (Apache / PHP 8)" #DCFCE7 {
+
+    component "index.php\n(Front Controller)" as FC
+
+    component "App.php (Router)\nAuth · Csrf · Lang · Validacao · helpers" as CORE
+
+    package "app/controllers" #F0FDF4 {
+        component "FestivaisController  |  AuthController  |  ParticipanteController\nOrganizadorController  |  StaffController  |  AdminController  |  PerfilController" as CTRL
+    }
+
+    package "app/models" #F0FDF4 {
+        component "Festival  |  FestivalGestao  |  Inscricao\nProgramacao  |  Utilizador  |  Administracao  |  Entrada" as MDL
+    }
+
+    package "app/views" #F0FDF4 {
+        component "layout/layout.php\nfestivais / participante / organizador / staff / admin" as VIEWS
+    }
+
+    component "Database.php\n(PDO singleton)" as DB2
+}
+
+package "Base de Dados (MariaDB)" #FEF9C3 {
+    database "12 Tabelas\n(festival, inscricao, bilhete, pagamento, utilizador, ...)" as T
+    database "6 Vistas\n(vw_ocupacao_festival, vw_inscricoes_detalhe, ...)" as VW
+}
+
+U --> FC : "HTTP Request  ?r=controlador/acao"
+FC --> CORE
+CORE --> CTRL
+CTRL --> MDL
+CTRL --> VIEWS
+MDL --> DB2
+DB2 --> T : "PDO / utf8mb4"
+DB2 --> VW : "PDO / utf8mb4"
+VIEWS --> U : "HTTP Response (HTML)"
+
+@enduml

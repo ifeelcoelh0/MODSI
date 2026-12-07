@@ -1,0 +1,76 @@
+@startuml Diagrama de Atividades — UC15 Criar Festival e UC16 Publicar Festival
+
+skinparam activityBackgroundColor #FEFEFE
+skinparam activityBorderColor #333333
+skinparam activityArrowColor #333333
+skinparam activityStartColor #333333
+skinparam activityEndColor #333333
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam conditionStyle diamond
+
+title Diagrama de Atividades — UC15 Criar Festival e UC16 Publicar Festival
+
+start
+
+:Organizador acede ao formulario\nde criacao de festival;
+
+repeat
+  :Preenche dados do festival\n(nome, local, datas, capacidade, preco);
+  :Submete formulario;
+  :Validar dados\n(FestivalGestao::validar);
+  if (Dados validos?) then (Nao)
+    :Mostrar erros no formulario\n(datas invalidas, capacidade < 1, etc.);
+  endif
+repeat while (Dados validos?) is (Nao)
+-> Sim;
+
+:INSERT festival\n(estado = 'rascunho');
+:Exibe pagina do festival\nem modo rascunho;
+
+while (Organizador pretende editar?) is (Sim)
+  :Preenche formulario de edicao;
+  :Submete alteracoes;
+  :Validar dados +\nCapacidade >= inscricoes confirmadas?;
+  if (Validacao OK?) then (Nao)
+    :Mostrar erro\n(CAPACIDADE_ABAIXO_CONFIRMADAS\nou dados invalidos);
+  else (Sim)
+    :UPDATE festival\n(nome, local, datas, capacidade, preco);
+    :Mostrar festival atualizado;
+  endif
+endwhile (Nao)
+
+if (Organizador pretende publicar?) then (Nao)
+  #Grey:Festival permanece em rascunho;
+  stop
+else (Sim)
+  if (Estado atual = 'rascunho'?) then (Nao)
+    :Mostrar erro: transicao invalida;
+    :Redirecionar para pagina do festival;
+    stop
+  else (Sim)
+    :UPDATE festival\n(estado = 'publicado');
+    :Festival visivel para Visitantes\ne Participantes;
+
+    if (Organizador pretende cancelar?) then (Sim)
+      :UPDATE festival\n(estado = 'cancelado');
+      #Tomato:Festival cancelado\nInscricoes encerradas;
+      stop
+    else (Nao)
+      if (Organizador pretende terminar?) then (Sim)
+        if (Estado = 'publicado'?) then (Sim)
+          :UPDATE festival\n(estado = 'terminado');
+          #SkyBlue:Festival terminado;
+          stop
+        else (Nao)
+          :Mostrar erro: transicao invalida;
+        endif
+      else (Nao)
+        #LightGreen:Festival permanece publicado;
+        stop
+      endif
+    endif
+  endif
+endif
+
+@enduml
