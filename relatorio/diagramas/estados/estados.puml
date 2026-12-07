@@ -1,0 +1,55 @@
+@startuml Diagrama de Estados — Festival
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam state {
+  BackgroundColor #FEFEFE
+  BorderColor #333333
+  ArrowColor #333333
+  StartColor #333333
+  EndColor #333333
+}
+
+title Diagrama de Estados — Festival (UC15 e UC16)
+
+[*] --> rascunho : UC15 criar festival\n[INSERT festival]
+
+state rascunho {
+  rascunho : Festival em preparacao\nVisivel apenas para o Organizador
+}
+
+state publicado {
+  publicado : Festival visivel publicamente\nInscricoes abertas nas datas definidas
+}
+
+state cancelado {
+  cancelado : Festival cancelado\nInscricoes encerradas
+}
+
+state terminado {
+  terminado : Festival concluido\nSem novas inscricoes possiveis
+}
+
+rascunho --> publicado  : publicar\n[estado = rascunho]
+rascunho --> cancelado  : cancelar\n[estado IN (rascunho, publicado)]
+publicado --> cancelado : cancelar\n[estado IN (rascunho, publicado)]
+publicado --> terminado : terminar\n[estado = publicado]
+
+cancelado --> [*]
+terminado --> [*]
+
+note right of rascunho
+  Estado inicial apos UC15.
+  O Organizador pode editar\ntodos os campos (UC16).
+end note
+
+note right of publicado
+  Visitantes e Participantes\nveem o festival na listagem.
+  Inscricoes condicionadas\npelas datas definidas.
+end note
+
+note bottom of cancelado
+  Transicao possivel a partir\nde rascunho ou publicado.
+end note
+
+@enduml
