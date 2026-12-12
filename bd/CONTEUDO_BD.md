@@ -304,7 +304,7 @@ Programação: artista + palco + horário (RN13).
 
 ## pagamento
 
-Todas as tentativas de pagamento simulado. `inscricao_aprovada` (gerada) impede dois pagamentos aprovados (RN08).
+Todas as tentativas de pagamento simulado. `inscricao_aprovada` (gerada) impede dois pagamentos aprovados (RN08). O método `presencial` é o pagamento registado pelo Organizador (US15).
 
 **Colunas**
 
@@ -312,7 +312,7 @@ Todas as tentativas de pagamento simulado. `inscricao_aprovada` (gerada) impede 
 |---|---|---|---|---|
 | `id_pagamento` | bigint unsigned | PK | não | auto_increment |
 | `id_inscricao` | bigint unsigned | índice, FK → inscricao.id_inscricao | não |  |
-| `metodo` | enum('cartao','mbway','multibanco') |  | não |  |
+| `metodo` | enum('cartao','mbway','multibanco','presencial') |  | não |  |
 | `resultado` | enum('aprovado','recusado') |  | não |  |
 | `valor` | decimal(10,2) |  | não |  |
 | `criado_em` | datetime | índice | não | CURRENT_TIMESTAMP |

@@ -204,7 +204,7 @@ CREATE TABLE inscricao (
 CREATE TABLE pagamento (
   id_pagamento        BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   id_inscricao        BIGINT UNSIGNED NOT NULL,
-  metodo              ENUM('cartao','mbway','multibanco') NOT NULL,
+  metodo              ENUM('cartao','mbway','multibanco','presencial') NOT NULL,   -- presencial: registado pelo organizador (US15)
   resultado           ENUM('aprovado','recusado')         NOT NULL,
   valor               DECIMAL(10,2)   NOT NULL,
   criado_em           DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,

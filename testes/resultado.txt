@@ -1,4 +1,4 @@
-Testes HTTP — http://localhost:8000/ — 2026-12-11 22:24
+Testes HTTP — http://localhost:8000/ — 2026-12-12 18:41
 T001	Router	OK	controlador inexistente devolve 404
 T002	Router	OK	ação inexistente devolve 404
 T003	Router	OK	rota com maiúsculas é rejeitada (404)
@@ -142,78 +142,91 @@ T140	UC21	OK	organizador vê as 3 inscrições confirmadas
 T141	UC21	OK	filtro por estado funciona
 T142	UC21 RN04	OK	outro organizador não vê as inscrições (404)
 T143	UC14	OK	participante cancela dentro do prazo (festival a decorrer hoje)
-T144	UC22	OK	Staff vê o festival a que está associado
-T145	UC22 RN12	OK	Staff com associação inativa não vê esse festival (Atlântico Fest)
-T146	UC22	OK	Staff vê apenas os seus festivais (Acústico no Jardim)
-T147	UC24	OK	página de validação abre
-T148	UC22 RN12	OK	Staff não abre festival a que não está associado (404)
-T149	UC23	OK	lista de participantes do festival
-T150	UC23 RN12	OK	participantes de festival não associado: 404
-T151	UC24	OK	verificação só aceita POST (405)
-T152	RNF CSRF	OK	verificação sem CSRF devolve 419
-T153	UC24	OK	bilhete válido é reconhecido sem registar entrada
-T154	UC24	OK	verificar duas vezes continua válido (nada foi registado)
-T155	UC24	OK	código manual (12 caracteres) é aceite
-T156	UC24	OK	código inexistente
-T157	UC24	OK	código com lixo é tratado como inexistente
-T158	UC24	OK	bilhete revogado (inscrição cancelada) é recusado
-T159	UC25	OK	validar entrada regista a entrada
-T160	UC25 RN11	OK	segunda leitura do mesmo bilhete é recusada
-T161	UC25 RN11	OK	a resposta indica quando a primeira entrada foi registada
-T162	UC24 RN11	OK	verificar um bilhete já usado indica 'já utilizado'
-T163	UC14 RN10	OK	cancelar depois de a entrada estar registada é recusado
-T164	UC25 RN11	OK	6 validações simultâneas do mesmo bilhete: só uma regista entrada
-T165	RN11	OK	base de dados: exatamente 2 entradas no festival (UNIQUE por bilhete)
-T166	UC25 RN12	OK	Staff não associado ao festival não valida entradas
-T167	UC25 RN12	OK	Staff não associado nem abre a página do festival (404)
-T168	RNF acesso	OK	participante não usa a validação de entradas (403)
-T169	RNF acesso	OK	visitante não usa a validação de entradas
-T170	UC24	OK	bilhete de outro festival é recusado
-T171	UC24	OK	bilhete de festival que não decorre hoje é recusado
-T172	UC26	OK	histórico mostra as entradas registadas
-T173	UC24	OK	endereço do QR leva o Staff associado à validação do festival
-T174	UC24 RN12	OK	endereço do QR com Staff não associado: recusa
-T175	UC13	OK	participante que abre o QR vê só a informação do bilhete
-T176	UC24	OK	o endereço do QR sem sessão pede login
-T177	UC16	OK	cancelar festival publicado
-T178	UC17	OK	festival cancelado já não se edita
-T179	UC16	OK	festival cancelado não volta a ser publicado
-T180	UC04	OK	festival cancelado deixa de ser público
-T181	UC16	OK	terminar festival publicado
-T182	UC10	OK	festival terminado não aceita inscrições
-T183	UC31	OK	dashboard de indicadores globais
-T184	UC27	OK	lista de utilizadores
-T185	UC27	OK	filtro por perfil
-T186	UC27	OK	pesquisa por nome/email
-T187	RNF acesso	OK	participante1 não acede a admin/index (403)
-T188	RNF acesso	OK	organizador1 não acede a admin/utilizadores (403)
-T189	RNF acesso	OK	staff1 não acede a admin/festivais (403)
-T190	UC27	OK	criar conta com perfil à escolha
-T191	UC27 RN01	OK	email repetido é recusado
-T192	UC27	OK	perfil inexistente é recusado
-T193	RNF02	OK	a palavra-passe é guardada como hash (nunca em texto)
-T194	UC27 RN02	OK	conta desativada (checkbox desligado) deixa de iniciar sessão
-T195	UC28	OK	atribuir perfil Participante: a conta passa a entrar na área do participante
-T196	UC27	OK	o administrador não pode desativar a própria conta
-T197	UC28	OK	retirar o perfil Organizador a quem tem festivais publicados é recusado
-T198	UC29	OK	lista todos os festivais, em qualquer estado
-T199	UC29	OK	filtro por estado
-T200	UC30	OK	desativar festival
-T201	UC30 RN03	OK	festival desativado desaparece da lista pública
-T202	UC30 RN03	OK	festival desativado deixa de abrir ao público
-T203	UC30 RN03	OK	festival desativado não aceita inscrições
-T204	UC30	OK	reativar festival
-T205	UC30	OK	festival reativado volta à lista pública
-T206	RNF CSRF	OK	ativar/desativar sem CSRF é rejeitado (419)
-T207	UC31	OK	indicadores continuam a carregar com os dados criados nos testes
-T208	RNF Segurança	OK	páginas declaram charset UTF-8
-T209	RNF Segurança	OK	ficheiro interno 'app/config/config.php' não é descarregável
-T210	RNF Segurança	OK	ficheiro interno 'app/core/App.php' não é descarregável
-T211	RNF Segurança	OK	ficheiro interno 'app/lang/pt.php' não é descarregável
-T212	RNF Segurança	OK	ficheiro interno '.htaccess' não é descarregável
-T213	RNF Segurança	OK	listagem de diretórios desativada
-T214	RNF Segurança	OK	parâmetro id com SQL é tratado como inválido
-T215	RNF08	OK	?lang=en muda a interface para inglês
+T144	US15	OK	novo participante fica com uma inscrição por pagar
+T145	US15	OK	organizador vê o estado do pagamento de cada inscrição
+T146	US06	OK	participante vê que a inscrição está por pagar
+T147	US15 RN04	OK	outro organizador não regista pagamentos (404)
+T148	RNF CSRF	OK	registar pagamento sem CSRF é rejeitado (419)
+T149	US15	OK	inscrição de outro festival não é aceite
+T150	US15	OK	organizador regista o pagamento presencial
+T151	US15	OK	a lista passa a mostrar o pagamento presencial
+T152	US15	OK	o participante passa a ter bilhete
+T153	US15	OK	o participante vê a inscrição paga
+T154	US15	OK	registar outra vez o mesmo pagamento é recusado
+T155	US15 BD	OK	fica um único pagamento presencial aprovado na base de dados
+T156	US15	OK	o participante não consegue escolher o método presencial
+T157	UC22	OK	Staff vê o festival a que está associado
+T158	UC22 RN12	OK	Staff com associação inativa não vê esse festival (Atlântico Fest)
+T159	UC22	OK	Staff vê apenas os seus festivais (Acústico no Jardim)
+T160	UC24	OK	página de validação abre
+T161	UC22 RN12	OK	Staff não abre festival a que não está associado (404)
+T162	UC23	OK	lista de participantes do festival
+T163	UC23 RN12	OK	participantes de festival não associado: 404
+T164	UC24	OK	verificação só aceita POST (405)
+T165	RNF CSRF	OK	verificação sem CSRF devolve 419
+T166	UC24	OK	bilhete válido é reconhecido sem registar entrada
+T167	UC24	OK	verificar duas vezes continua válido (nada foi registado)
+T168	UC24	OK	código manual (12 caracteres) é aceite
+T169	UC24	OK	código inexistente
+T170	UC24	OK	código com lixo é tratado como inexistente
+T171	UC24	OK	bilhete revogado (inscrição cancelada) é recusado
+T172	UC25	OK	validar entrada regista a entrada
+T173	UC25 RN11	OK	segunda leitura do mesmo bilhete é recusada
+T174	UC25 RN11	OK	a resposta indica quando a primeira entrada foi registada
+T175	UC24 RN11	OK	verificar um bilhete já usado indica 'já utilizado'
+T176	UC14 RN10	OK	cancelar depois de a entrada estar registada é recusado
+T177	UC25 RN11	OK	6 validações simultâneas do mesmo bilhete: só uma regista entrada
+T178	RN11	OK	base de dados: exatamente 2 entradas no festival (UNIQUE por bilhete)
+T179	UC25 RN12	OK	Staff não associado ao festival não valida entradas
+T180	UC25 RN12	OK	Staff não associado nem abre a página do festival (404)
+T181	RNF acesso	OK	participante não usa a validação de entradas (403)
+T182	RNF acesso	OK	visitante não usa a validação de entradas
+T183	UC24	OK	bilhete de outro festival é recusado
+T184	UC24	OK	bilhete de festival que não decorre hoje é recusado
+T185	UC26	OK	histórico mostra as entradas registadas
+T186	UC24	OK	endereço do QR leva o Staff associado à validação do festival
+T187	UC24 RN12	OK	endereço do QR com Staff não associado: recusa
+T188	UC13	OK	participante que abre o QR vê só a informação do bilhete
+T189	UC24	OK	o endereço do QR sem sessão pede login
+T190	UC16	OK	cancelar festival publicado
+T191	UC17	OK	festival cancelado já não se edita
+T192	UC16	OK	festival cancelado não volta a ser publicado
+T193	UC04	OK	festival cancelado deixa de ser público
+T194	UC16	OK	terminar festival publicado
+T195	UC10	OK	festival terminado não aceita inscrições
+T196	UC31	OK	dashboard de indicadores globais
+T197	UC27	OK	lista de utilizadores
+T198	UC27	OK	filtro por perfil
+T199	UC27	OK	pesquisa por nome/email
+T200	RNF acesso	OK	participante1 não acede a admin/index (403)
+T201	RNF acesso	OK	organizador1 não acede a admin/utilizadores (403)
+T202	RNF acesso	OK	staff1 não acede a admin/festivais (403)
+T203	UC27	OK	criar conta com perfil à escolha
+T204	UC27 RN01	OK	email repetido é recusado
+T205	UC27	OK	perfil inexistente é recusado
+T206	RNF02	OK	a palavra-passe é guardada como hash (nunca em texto)
+T207	UC27 RN02	OK	conta desativada (checkbox desligado) deixa de iniciar sessão
+T208	UC28	OK	atribuir perfil Participante: a conta passa a entrar na área do participante
+T209	UC27	OK	o administrador não pode desativar a própria conta
+T210	UC28	OK	retirar o perfil Organizador a quem tem festivais publicados é recusado
+T211	UC29	OK	lista todos os festivais, em qualquer estado
+T212	UC29	OK	filtro por estado
+T213	UC30	OK	desativar festival
+T214	UC30 RN03	OK	festival desativado desaparece da lista pública
+T215	UC30 RN03	OK	festival desativado deixa de abrir ao público
+T216	UC30 RN03	OK	festival desativado não aceita inscrições
+T217	UC30	OK	reativar festival
+T218	UC30	OK	festival reativado volta à lista pública
+T219	RNF CSRF	OK	ativar/desativar sem CSRF é rejeitado (419)
+T220	UC31	OK	indicadores continuam a carregar com os dados criados nos testes
+T221	RNF Segurança	OK	páginas declaram charset UTF-8
+T222	RNF Segurança	OK	ficheiro interno 'app/config/config.php' não é descarregável
+T223	RNF Segurança	OK	ficheiro interno 'app/core/App.php' não é descarregável
+T224	RNF Segurança	OK	ficheiro interno 'app/lang/pt.php' não é descarregável
+T225	RNF Segurança	OK	ficheiro interno '.htaccess' não é descarregável
+T226	RNF Segurança	OK	listagem de diretórios desativada
+T227	RNF Segurança	OK	parâmetro id com SQL é tratado como inválido
+T228	RNF08	OK	?lang=en muda a interface para inglês
 
 ======================================================================
-Total: 215   OK: 215   FALHAS: 0   (3.5 s)
+Total: 228   OK: 228   FALHAS: 0   (4.0 s)

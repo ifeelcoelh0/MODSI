@@ -4,7 +4,7 @@
 
 Compatível com MySQL 5.7+ e MariaDB 10.2+ (o do XAMPP). As restrições `CHECK` só são aplicadas a partir de MySQL 8.0.16 ou MariaDB 10.2.
 
-> **Testado a 2026-11-23 em MySQL 8.0.46** (Ubuntu): os scripts 00 a 04 correm sem erros e os 54 testes do `05_testes.sql` passam. Ainda não foi testado em MariaDB/XAMPP.
+> **Testado a 2026-11-23 em MySQL 8.0.46** (Ubuntu): os scripts 00 a 04 correm sem erros e os testes do `05_testes.sql` passam. Ainda não foi testado em MariaDB/XAMPP.
 
 | Ficheiro | Onde | Conteúdo |
 |---|---|---|
@@ -13,7 +13,7 @@ Compatível com MySQL 5.7+ e MariaDB 10.2+ (o do XAMPP). As restrições `CHECK`
 | `02_vistas.sql` | local e servidor | 6 vistas `vw_*` usadas pela aplicação |
 | `03_dados_exemplo.sql` | local e servidor | dados de demonstração, com datas relativas ao dia de execução |
 | `04_consultas.sql` | referência | consultas e sequências das transações por caso de uso (UC01–UC31), para passar para o PHP |
-| `05_testes.sql` | só local | 54 testes às restrições e à coerência dos dados (**altera os dados**) |
+| `05_testes.sql` | só local | 56 testes às restrições e à coerência dos dados (**altera os dados**) |
 | `opcional/triggers_procedimentos.sql` | não usado | versão com a lógica dentro da BD, para mais tarde, se o servidor o permitir. Criar triggers exige privilégio SUPER ou `log_bin_trust_function_creators = 1` (com um utilizador normal dá o erro 1419) |
 
 ## Executar em local
@@ -32,6 +32,16 @@ Depois dos testes, voltem a correr os passos 01 a 03 para repor os dados.
 **phpMyAdmin**: criem a base de dados, selecionem-na e importem o 01, o 02 e o 03, por esta ordem.
 
 **Servidor final**: selecionem a base de dados que vos derem e importem o 01, o 02 e o 03. Se o servidor não deixar criar vistas, importem só o 01 e o 03; as consultas das vistas passam então para os Models do PHP.
+
+## Atualizar uma base que já existe
+
+Em 12/12/2026 entrou o método de pagamento `presencial` (US15). A forma mais simples é voltar a correr o 01, o 02 e o 03. Para manter os dados que lá estão:
+
+```sql
+ALTER TABLE pagamento MODIFY metodo ENUM('cartao','mbway','multibanco','presencial') NOT NULL;
+```
+
+Depois disso, corre outra vez o `02_vistas.sql`.
 
 ## Dump para entrega
 
@@ -56,6 +66,7 @@ O resto fica a cargo do PHP. As consultas exatas estão no `04_consultas.sql`.
 | RN11 bilhete válido e festival a decorrer hoje | UC24/UC25 |
 | RN12 Staff com perfil STAFF e associado ao festival | UC20, UC23–UC26 |
 | RN13 sem sobreposição e dentro das datas do festival | UC19 |
+| Pagamento presencial só pelo organizador do festival e só em inscrições pendentes | US15, em transação |
 
 **Ligação PDO**: usem a mesma *collation* das tabelas, senão o MySQL 8 pode dar o erro 1267 (*Illegal mix of collations*):
 

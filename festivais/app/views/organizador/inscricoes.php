@@ -1,6 +1,7 @@
 <?php /** UC21 @var array $f  @var array $inscricoes  @var array $ocupacao  @var array $porDia  @var string $estado */
 $separador = 'inscricoes'; require APP . '/views/organizador/_menu.php';
 $cores = ['pendente' => 'warning', 'confirmada' => 'success', 'cancelada' => 'secondary'];
+$editavel = in_array($f['estado'], ['rascunho', 'publicado'], true);
 $indicadores = [
     ['inscricao.confirmada', (int) $ocupacao['confirmadas'] . ' / ' . (int) $ocupacao['capacidade']],
     ['festival.ocupacao', e($ocupacao['taxa_ocupacao']) . ' %'],
@@ -45,7 +46,8 @@ $indicadores = [
   <table class="table table-sm align-middle">
     <thead><tr>
       <th><?= e(t('campo.nome')) ?></th><th><?= e(t('campo.email')) ?></th><th><?= e(t('inscricao.estado')) ?></th>
-      <th class="text-end"><?= e(t('inscricao.valor')) ?></th><th><?= e(t('inscricao.criada_em')) ?></th><th><?= e(t('festival.entradas')) ?></th>
+      <th class="text-end"><?= e(t('inscricao.valor')) ?></th><th><?= e(t('pagamento.titulo_coluna')) ?></th>
+      <th><?= e(t('inscricao.criada_em')) ?></th><th><?= e(t('festival.entradas')) ?></th>
     </tr></thead>
     <tbody>
       <?php foreach ($inscricoes as $i): ?>
@@ -54,12 +56,22 @@ $indicadores = [
           <td class="small"><?= e($i['email']) ?></td>
           <td><span class="badge text-bg-<?= $cores[$i['estado']] ?>"><?= e(t('inscricao.' . $i['estado'])) ?></span></td>
           <td class="text-end text-nowrap"><?= e(dinheiro($i['valor'])) ?></td>
+          <td class="small"><?php require APP . '/views/comum/_estado_pagamento.php'; ?>
+            <?php if ($i['estado'] === 'pendente' && $editavel): ?>
+              <form class="d-inline" method="post" action="<?= e(url('organizador/inscricoes', array_filter(['id' => $f['id_festival'], 'estado' => $estado]))) ?>"
+                    data-confirmar="<?= e(t('pagamento.confirmar_registo', ['nome' => $i['participante'], 'valor' => dinheiro($i['valor'])])) ?>">
+                <?= csrf_campo() ?>
+                <input type="hidden" name="id_inscricao" value="<?= (int) $i['id_inscricao'] ?>">
+                <button class="btn btn-sm btn-outline-success py-0 ms-1" type="submit"><i class="bi bi-cash"></i> <?= e(t('pagamento.registar')) ?></button>
+              </form>
+            <?php endif; ?>
+          </td>
           <td class="small text-nowrap"><?= e(data_fmt($i['criada_em'], true)) ?></td>
           <td><?= $i['entrou'] ? '<i class="bi bi-check-circle-fill text-success"></i> ' . e(data_fmt($i['entrada_em'], true)) : '' ?></td>
         </tr>
       <?php endforeach; ?>
       <?php if (!$inscricoes): ?>
-        <tr><td colspan="6" class="text-muted text-center py-4"><?= e(t('inscricao.nenhuma_festival')) ?></td></tr>
+        <tr><td colspan="7" class="text-muted text-center py-4"><?= e(t('inscricao.nenhuma_festival')) ?></td></tr>
       <?php endif; ?>
     </tbody>
   </table>

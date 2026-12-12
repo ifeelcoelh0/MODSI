@@ -21,6 +21,7 @@ $cores = ['pendente' => 'warning', 'confirmada' => 'success', 'cancelada' => 'se
           <th><?= e(t('inscricao.datas')) ?></th>
           <th class="text-end"><?= e(t('inscricao.valor')) ?></th>
           <th><?= e(t('inscricao.estado')) ?></th>
+          <th><?= e(t('pagamento.titulo_coluna')) ?></th>
           <th class="text-end"><?= e(t('comum.acoes')) ?></th>
         </tr>
       </thead>
@@ -37,6 +38,7 @@ $cores = ['pendente' => 'warning', 'confirmada' => 'success', 'cancelada' => 'se
               <span class="badge text-bg-<?= $cores[$i['estado']] ?>"><?= e(t('inscricao.' . $i['estado'])) ?></span>
               <?php if ($i['entrou']): ?><span class="badge text-bg-info"><?= e(t('inscricao.entrou')) ?></span><?php endif; ?>
             </td>
+            <td class="small"><?php require APP . '/views/comum/_estado_pagamento.php'; ?></td>
             <td class="text-end text-nowrap">
               <?php if ($i['estado'] === 'pendente'): ?>
                 <a class="btn btn-sm btn-primary" href="<?= e(url('participante/pagar', ['id' => $i['id_inscricao']])) ?>"><i class="bi bi-credit-card"></i> <?= e(t('pagamento.pagar')) ?></a>

@@ -412,4 +412,13 @@ return [
     'mes.10' => 'out',
     'mes.11' => 'nov',
     'mes.12' => 'dez',
+    // US15 pagamentos registados pelo organizador
+    'pagamento.presencial' => 'Presencial',
+    'pagamento.titulo_coluna' => 'Pagamento',
+    'pagamento.pago' => 'Pago',
+    'pagamento.por_pagar' => 'Por pagar',
+    'pagamento.recusados' => '{n} recusado(s)',
+    'pagamento.registar' => 'Registar pagamento',
+    'pagamento.confirmar_registo' => 'Confirma que {nome} pagou {valor}? A inscrição passa a confirmada e o bilhete é emitido.',
+    'pagamento.registado_organizador' => 'Pagamento registado. A inscrição ficou confirmada e o participante já tem bilhete.',
 ];

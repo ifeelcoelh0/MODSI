@@ -209,13 +209,22 @@ class OrganizadorController extends Controller
         ]);
     }
 
-    /** UC21 Consultar inscrições do festival, com indicadores e gráfico. */
+    /** UC21 Consultar inscrições do festival, com indicadores e gráfico. US15: registar pagamento presencial (POST). */
     public function inscricoes(): void
     {
         [, $f] = $this->meuFestival();
         $id = (int) $f['id_festival'];
         $estado = $this->texto('estado');
         $modelo = new Inscricao();
+        if ($this->ePost() && $this->podeEditar($f)) {
+            try {
+                $modelo->registarPagamentoPresencial($this->inteiro('id_inscricao') ?? 0, $id);
+                flash('success', t('pagamento.registado_organizador'));
+            } catch (NegocioException $e) {
+                flash('danger', $e->mensagem());
+            }
+            redirecionar('organizador/inscricoes', array_filter(['id' => $id, 'estado' => $estado]));
+        }
         $this->render('organizador/inscricoes', [
             'titulo'     => t('festival.inscricoes') . ' · ' . $f['nome'],
             'f'          => $f,

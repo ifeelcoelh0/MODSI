@@ -81,22 +81,53 @@ class Inscricao extends Model
                 throw new NegocioException('LOTACAO_ESGOTADA');
             }
 
-            $this->executar(
-                'INSERT INTO pagamento (id_inscricao, metodo, resultado, valor) VALUES (?, ?, ?, ?)',
-                [$idInscricao, $metodo, $aprovado ? 'aprovado' : 'recusado', $i['valor']]
-            );
-            if ($aprovado) {
-                $this->executar(
-                    "UPDATE inscricao SET estado = 'confirmada', confirmada_em = NOW() WHERE id_inscricao = ?",
-                    [$idInscricao]
-                );
-                $this->executar(
-                    'INSERT INTO bilhete (id_inscricao, codigo_qr) VALUES (?, ?)',
-                    [$idInscricao, bin2hex(random_bytes(32))]   // código não previsível
-                );
-            }
+            $this->registarPagamento($idInscricao, $metodo, $aprovado, $i['valor']);
             return $aprovado;
         });
+    }
+
+    /**
+     * US15 — o organizador regista um pagamento feito fora da plataforma
+     * (bilheteira, transferência). Confirma a inscrição e emite o bilhete.
+     */
+    public function registarPagamentoPresencial(int $idInscricao, int $idFestival): void
+    {
+        $this->transacao(function () use ($idInscricao, $idFestival) {
+            $capacidade = (int) $this->valor('SELECT capacidade FROM festival WHERE id_festival = ? FOR UPDATE', [$idFestival]);
+            $i = $this->um(
+                'SELECT estado, valor FROM inscricao WHERE id_inscricao = ? AND id_festival = ? FOR UPDATE',
+                [$idInscricao, $idFestival]
+            );
+            if (!$i) {
+                throw new NegocioException('INSCRICAO_INEXISTENTE');
+            }
+            if ($i['estado'] !== 'pendente') {
+                throw new NegocioException('INSCRICAO_NAO_PENDENTE');
+            }
+            if ($this->confirmadas($idFestival) >= $capacidade) {
+                throw new NegocioException('LOTACAO_ESGOTADA');
+            }
+            $this->registarPagamento($idInscricao, 'presencial', true, $i['valor']);
+        });
+    }
+
+    /** Guarda a tentativa; se for aprovada, confirma a inscrição e emite o bilhete. Corre dentro de uma transação. */
+    private function registarPagamento(int $idInscricao, string $metodo, bool $aprovado, $valor): void
+    {
+        $this->executar(
+            'INSERT INTO pagamento (id_inscricao, metodo, resultado, valor) VALUES (?, ?, ?, ?)',
+            [$idInscricao, $metodo, $aprovado ? 'aprovado' : 'recusado', $valor]
+        );
+        if ($aprovado) {
+            $this->executar(
+                "UPDATE inscricao SET estado = 'confirmada', confirmada_em = NOW() WHERE id_inscricao = ?",
+                [$idInscricao]
+            );
+            $this->executar(
+                'INSERT INTO bilhete (id_inscricao, codigo_qr) VALUES (?, ?)',
+                [$idInscricao, bin2hex(random_bytes(32))]   // código não previsível
+            );
+        }
     }
 
     /** UC14 — cancelar (RN10). */

@@ -226,6 +226,10 @@ CALL t_valor('Inscrições: não pode cancelar fora do prazo',
   (SELECT pode_cancelar FROM vw_inscricoes_detalhe WHERE id_inscricao = 4), '0');
 CALL t_valor('Programação: atuações do Atlântico Fest',
   (SELECT COUNT(*) FROM vw_programacao WHERE id_festival = 2), '4');
+CALL t_valor('US15 inscrição paga mostra o método',
+  (SELECT pagamento_metodo FROM vw_inscricoes_detalhe WHERE id_inscricao = 1), 'cartao');
+CALL t_valor('US15 inscrição sem pagamento aprovado',
+  (SELECT COUNT(*) FROM vw_inscricoes_detalhe WHERE estado = 'pendente' AND pago_em IS NOT NULL), '0');
 CALL t_valor('Indicadores: pagamentos recusados',
   (SELECT pagamentos_recusados FROM vw_indicadores_globais), '3');
 

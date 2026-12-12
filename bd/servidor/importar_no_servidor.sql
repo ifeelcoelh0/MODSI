@@ -218,7 +218,7 @@ CREATE TABLE inscricao (
 CREATE TABLE pagamento (
   id_pagamento        BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   id_inscricao        BIGINT UNSIGNED NOT NULL,
-  metodo              ENUM('cartao','mbway','multibanco') NOT NULL,
+  metodo              ENUM('cartao','mbway','multibanco','presencial') NOT NULL,   -- presencial: registado pelo organizador (US15)
   resultado           ENUM('aprovado','recusado')         NOT NULL,
   valor               DECIMAL(10,2)   NOT NULL,
   criado_em           DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -325,7 +325,7 @@ SELECT a.id_atuacao,
   JOIN palco   p  ON p.id_palco    = a.id_palco
   JOIN artista ar ON ar.id_artista = a.id_artista;
 
--- Inscrições com participante, festival, bilhete e entrada — UC12, UC13, UC21, UC23
+-- Inscrições com participante, festival, pagamento, bilhete e entrada — UC12, UC13, UC21, UC23
 CREATE OR REPLACE VIEW vw_inscricoes_detalhe AS
 SELECT i.id_inscricao,
        i.id_participante,
@@ -346,6 +346,10 @@ SELECT i.id_inscricao,
        b.codigo_qr,
        b.revogado_em,
        e.validada_em   AS entrada_em,
+       pa.metodo       AS pagamento_metodo,
+       pa.criado_em    AS pago_em,
+       (SELECT COUNT(*) FROM pagamento pr
+         WHERE pr.id_inscricao = i.id_inscricao AND pr.resultado = 'recusado') AS pagamentos_recusados,
        (e.id_entrada IS NOT NULL) AS entrou,
        (i.estado <> 'cancelada'
         AND NOW() <= f.cancelamento_ate
@@ -354,7 +358,8 @@ SELECT i.id_inscricao,
   JOIN utilizador u ON u.id_utilizador = i.id_participante
   JOIN festival   f ON f.id_festival   = i.id_festival
   LEFT JOIN bilhete b ON b.id_inscricao = i.id_inscricao
-  LEFT JOIN entrada e ON e.id_bilhete   = b.id_bilhete;
+  LEFT JOIN entrada e ON e.id_bilhete   = b.id_bilhete
+  LEFT JOIN pagamento pa ON pa.inscricao_aprovada = i.id_inscricao;
 
 -- Histórico de entradas — UC26
 CREATE OR REPLACE VIEW vw_entradas_detalhe AS

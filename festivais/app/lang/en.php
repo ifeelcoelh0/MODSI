@@ -412,4 +412,13 @@ return [
     'mes.10' => 'Oct',
     'mes.11' => 'Nov',
     'mes.12' => 'Dec',
+    // US15 pagamentos registados pelo organizador
+    'pagamento.presencial' => 'In person',
+    'pagamento.titulo_coluna' => 'Payment',
+    'pagamento.pago' => 'Paid',
+    'pagamento.por_pagar' => 'Not paid',
+    'pagamento.recusados' => '{n} declined',
+    'pagamento.registar' => 'Record payment',
+    'pagamento.confirmar_registo' => 'Confirm that {nome} paid {valor}? The registration will be confirmed and the ticket issued.',
+    'pagamento.registado_organizador' => 'Payment recorded. The registration is confirmed and the participant has a ticket.',
 ];
