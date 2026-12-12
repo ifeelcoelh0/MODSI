@@ -112,7 +112,7 @@ class OrganizadorController extends Controller
         ]);
     }
 
-    /** UC18 Gerir artistas do festival. */
+    /** UC18 Gerir artistas do festival (US11: também editar). */
     public function artistas(): void
     {
         [, $f] = $this->meuFestival();
@@ -125,6 +125,8 @@ class OrganizadorController extends Controller
                     $modelo->associarArtista($id, $this->inteiro('id_artista') ?? 0);
                 } elseif ($acao === 'criar') {
                     $modelo->criarArtista($id, $this->texto('nome'), $this->texto('genero'), $this->texto('biografia'));
+                } elseif ($acao === 'editar') {
+                    $modelo->editarArtista($id, $this->inteiro('id_artista') ?? 0, $this->texto('nome'), $this->texto('genero'), $this->texto('biografia'));
                 } elseif ($acao === 'remover') {
                     $modelo->desassociarArtista($id, $this->inteiro('id_artista') ?? 0);
                 }

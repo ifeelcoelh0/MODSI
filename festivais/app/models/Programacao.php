@@ -63,7 +63,10 @@ class Programacao extends Model
     {
         return $this->todos(
             'SELECT a.id_artista, a.nome, a.genero, a.biografia,
-                    (SELECT COUNT(*) FROM atuacao t WHERE t.id_festival = fa.id_festival AND t.id_artista = a.id_artista) AS atuacoes
+                    (SELECT COUNT(*) FROM atuacao t WHERE t.id_festival = fa.id_festival AND t.id_artista = a.id_artista) AS atuacoes,
+                    (SELECT COUNT(*) FROM festival_artista o JOIN festival fo ON fo.id_festival = o.id_festival
+                      WHERE o.id_artista = a.id_artista
+                        AND fo.id_organizador <> (SELECT id_organizador FROM festival WHERE id_festival = fa.id_festival)) AS partilhado
                FROM festival_artista fa JOIN artista a ON a.id_artista = fa.id_artista
               WHERE fa.id_festival = ? ORDER BY a.nome',
             [$idFestival]
@@ -108,6 +111,38 @@ class Programacao extends Model
                 [$nome, $genero !== '' ? $genero : null, $biografia !== '' ? $biografia : null]);
             $this->associarArtista($idFestival, (int) $pdo->lastInsertId());
         });
+    }
+
+    /**
+     * US11 — editar um artista do festival. O catálogo é partilhado: só se
+     * edita quando o artista não está em festivais de outro organizador.
+     */
+    public function editarArtista(int $idFestival, int $idArtista, string $nome, string $genero, string $biografia): void
+    {
+        $tam = mb_strlen($nome);
+        if ($tam < 1 || $tam > 160 || mb_strlen($genero) > 80 || mb_strlen($biografia) > 5000) {
+            throw new NegocioException('NOME_INVALIDO');
+        }
+        $noFestival = $this->valor(
+            'SELECT COUNT(*) FROM festival_artista WHERE id_festival = ? AND id_artista = ?',
+            [$idFestival, $idArtista]
+        );
+        if (!$noFestival) {
+            throw new NegocioException('ARTISTA_INEXISTENTE');
+        }
+        $deOutros = $this->valor(
+            'SELECT COUNT(*) FROM festival_artista fa JOIN festival f ON f.id_festival = fa.id_festival
+              WHERE fa.id_artista = ?
+                AND f.id_organizador <> (SELECT id_organizador FROM festival WHERE id_festival = ?)',
+            [$idArtista, $idFestival]
+        );
+        if ($deOutros) {
+            throw new NegocioException('ARTISTA_PARTILHADO');
+        }
+        $this->executar(
+            'UPDATE artista SET nome = ?, genero = ?, biografia = ? WHERE id_artista = ?',
+            [$nome, $genero !== '' ? $genero : null, $biografia !== '' ? $biografia : null, $idArtista]
+        );
     }
 
     public function desassociarArtista(int $idFestival, int $idArtista): void

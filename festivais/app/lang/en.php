@@ -430,4 +430,8 @@ return [
     'festival.reabrir_inscricoes' => 'Reopen registration',
     'festival.inscricoes_fechadas_manual' => 'Registration closed. You can reopen it at any time.',
     'festival.inscricoes_reabertas' => 'Registration reopened. It follows the set dates again.',
+    // US11 editar artistas
+    'artista.editar' => 'Edit details',
+    'artista.partilhado' => 'Also listed in other organisers\' festivals, so it cannot be edited here.',
+    'erro.ARTISTA_PARTILHADO' => 'This artist is also in other organisers\' festivals and cannot be edited here.',
 ];

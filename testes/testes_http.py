@@ -605,6 +605,25 @@ def testes_ciclo_completo(base, args):
     r = org.post("organizador/artistas", {"acao": "associar", "id_artista": 999999}, id=fid)
     teste("UC18", "artista inexistente é recusado", r.tem(T("erro.ARTISTA_INEXISTENTE")))
 
+    # US11 editar artista
+    r = org.get("organizador/artistas", id=fid)
+    m = re.search(r'id="nome-(\d+)" name="nome" value="Artista Teste %s"' % sufixo, r.texto)
+    id_novo = int(m.group(1)) if m else 0
+    teste("US11", "o artista criado pelo organizador tem formulário de edição", bool(id_novo))
+    r = org.post("organizador/artistas", {"acao": "editar", "id_artista": id_novo, "nome": "Artista Editado %s" % sufixo,
+                                         "genero": "Jazz", "biografia": "Nova biografia"}, id=fid)
+    teste("US11", "editar nome, género e biografia do artista", r.tem(T("artista.atualizado")) and r.tem("Artista Editado %s" % sufixo))
+    r = org.post("organizador/artistas", {"acao": "editar", "id_artista": id_novo, "nome": "", "genero": "", "biografia": ""}, id=fid)
+    teste("US11", "editar com nome vazio é recusado", r.tem(T("erro.NOME_INVALIDO")))
+    r = org.post("organizador/artistas", {"acao": "editar", "id_artista": 12, "nome": "Pirata", "genero": "", "biografia": ""}, id=fid)
+    teste("US11", "artista que não está no festival não se edita", r.tem(T("erro.ARTISTA_INEXISTENTE")))
+    org.post("organizador/artistas", {"acao": "associar", "id_artista": 9}, id=fid)
+    r = org.post("organizador/artistas", {"acao": "editar", "id_artista": 9, "nome": "Pirata", "genero": "", "biografia": ""}, id=fid)
+    teste("US11", "artista partilhado com festivais de outro organizador não se edita", r.tem(T("erro.ARTISTA_PARTILHADO")) and not r.tem("Pirata"))
+    org.post("organizador/artistas", {"acao": "remover", "id_artista": 9}, id=fid)
+    r = org2.post("organizador/artistas", {"acao": "editar", "id_artista": id_novo, "nome": "Pirata", "genero": "", "biografia": ""}, id=fid)
+    teste("US11 RN04", "outro organizador não edita artistas deste festival (404)", r.status == 404, str(r.status))
+
     # ---------- UC19 programação ----------
     a1 = hoje.replace(hour=20)
     r = org.post("organizador/programacao", {"id_palco": palco_a, "id_artista": 1, "inicio": dh(a1), "fim": dh(a1 + timedelta(hours=2))}, id=fid)

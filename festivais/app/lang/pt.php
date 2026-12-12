@@ -430,4 +430,8 @@ return [
     'festival.reabrir_inscricoes' => 'Reabrir inscrições',
     'festival.inscricoes_fechadas_manual' => 'Inscrições fechadas. Pode reabri-las quando quiser.',
     'festival.inscricoes_reabertas' => 'Inscrições reabertas. Voltam a seguir as datas definidas.',
+    // US11 editar artistas
+    'artista.editar' => 'Editar dados',
+    'artista.partilhado' => 'Também aparece em festivais de outros organizadores, por isso não se edita aqui.',
+    'erro.ARTISTA_PARTILHADO' => 'Este artista também está em festivais de outros organizadores e não pode ser editado aqui.',
 ];
