@@ -70,6 +70,24 @@ $campo = function (string $nome, string $rotulo, string $tipo = 'text', string $
           <?php endif; endforeach; ?>
         </div>
       </div>
+      <?php if (in_array($f['estado'], ['rascunho', 'publicado'], true)): $suspensas = (bool) $f['inscricoes_suspensas']; ?>
+        <div class="card mb-3">
+          <div class="card-header"><?= e(t('festival.inscricoes')) ?></div>
+          <div class="card-body">
+            <p class="small mb-2">
+              <span class="badge text-bg-<?= $suspensas ? 'secondary' : 'success' ?>"><?= e(t($suspensas ? 'festival.inscricoes_fechadas_org' : 'festival.inscricoes_seguem_datas')) ?></span>
+            </p>
+            <p class="small text-muted"><?= e(t($suspensas ? 'festival.inscricoes_ajuda_fechadas' : 'festival.inscricoes_ajuda_abertas')) ?></p>
+            <form method="post" action="<?= e(url('organizador/inscricoesEstado', ['id' => $f['id_festival']])) ?>">
+              <?= csrf_campo() ?>
+              <input type="hidden" name="acao" value="<?= $suspensas ? 'abrir' : 'fechar' ?>">
+              <button class="btn btn-sm <?= $suspensas ? 'btn-success' : 'btn-outline-secondary' ?>" type="submit">
+                <i class="bi <?= $suspensas ? 'bi-unlock' : 'bi-lock' ?>"></i> <?= e(t($suspensas ? 'festival.reabrir_inscricoes' : 'festival.fechar_inscricoes')) ?>
+              </button>
+            </form>
+          </div>
+        </div>
+      <?php endif; ?>
       <?php if ($ocupacao): ?>
         <div class="card">
           <div class="card-header"><?= e(t('festival.ocupacao')) ?></div>

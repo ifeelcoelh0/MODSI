@@ -75,6 +75,18 @@ class OrganizadorController extends Controller
         redirecionar('organizador/festival', ['id' => $f['id_festival']]);
     }
 
+    /** US16 Fechar/reabrir inscrições — POST id, acao (fechar | abrir). */
+    public function inscricoesEstado(): void
+    {
+        [$u, $f] = $this->meuFestival();
+        if ($this->ePost() && $this->podeEditar($f)) {
+            $fechar = $this->texto('acao') === 'fechar';
+            (new FestivalGestao())->suspenderInscricoes((int) $f['id_festival'], (int) $u['id_utilizador'], $fechar);
+            flash('success', t($fechar ? 'festival.inscricoes_fechadas_manual' : 'festival.inscricoes_reabertas'));
+        }
+        redirecionar('organizador/festival', ['id' => $f['id_festival']]);
+    }
+
     /** UC17 Gerir palcos. */
     public function palcos(): void
     {

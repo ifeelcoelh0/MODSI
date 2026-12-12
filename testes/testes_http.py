@@ -687,6 +687,23 @@ def testes_ciclo_completo(base, args):
     r = c3.post("participante/cancelar", {"id": iid3})
     teste("UC14", "participante cancela dentro do prazo (festival a decorrer hoje)", r.tem(T("inscricao.cancelada_ok")))
 
+    # ---------- US16 fechar/reabrir inscrições ----------
+    r = org.post("organizador/inscricoesEstado", {"acao": "fechar"}, id=fid)
+    teste("US16", "organizador fecha as inscrições à mão", r.tem(T("festival.inscricoes_fechadas_manual")))
+    r = novo(base).get("festivais/ver", id=fid)
+    teste("US16", "a página pública mostra que o organizador fechou as inscrições", r.tem(T("festival.inscricoes_fechadas_org")))
+    c6, _, _ = registar_participante(base)
+    r = c6.post("participante/inscrever", {"id_festival": fid})
+    teste("US16", "com as inscrições fechadas ninguém se inscreve", r.tem(T("erro.INSCRICOES_FECHADAS")))
+    r = org2.post("organizador/inscricoesEstado", {"acao": "abrir"}, id=fid)
+    teste("US16 RN04", "outro organizador não mexe nas inscrições (404)", r.status == 404, str(r.status))
+    r = org.post("organizador/inscricoesEstado", {"acao": "abrir"}, id=fid, csrf=False)
+    teste("RNF CSRF", "reabrir inscrições sem CSRF é rejeitado (419)", r.status == 419, str(r.status))
+    r = org.post("organizador/inscricoesEstado", {"acao": "abrir"}, id=fid)
+    teste("US16", "organizador reabre as inscrições", r.tem(T("festival.inscricoes_reabertas")))
+    r = c6.post("participante/inscrever", {"id_festival": fid})
+    teste("US16", "depois de reabrir, a inscrição volta a ser aceite", bool(id_do_url(r)), r.final)
+
     # ---------- US15 pagamento registado pelo organizador ----------
     c5, _, _ = registar_participante(base)
     r = c5.post("participante/inscrever", {"id_festival": fid})

@@ -421,4 +421,13 @@ return [
     'pagamento.registar' => 'Registar pagamento',
     'pagamento.confirmar_registo' => 'Confirma que {nome} pagou {valor}? A inscrição passa a confirmada e o bilhete é emitido.',
     'pagamento.registado_organizador' => 'Pagamento registado. A inscrição ficou confirmada e o participante já tem bilhete.',
+    // US16 fecho manual das inscrições
+    'festival.inscricoes_fechadas_org' => 'Inscrições fechadas pelo organizador',
+    'festival.inscricoes_seguem_datas' => 'Seguem as datas definidas',
+    'festival.inscricoes_ajuda_abertas' => 'As inscrições abrem e fecham nas datas do formulário. Se precisar de parar antes disso, feche-as aqui.',
+    'festival.inscricoes_ajuda_fechadas' => 'Ninguém se consegue inscrever até reabrir. As inscrições já feitas não mudam.',
+    'festival.fechar_inscricoes' => 'Fechar inscrições agora',
+    'festival.reabrir_inscricoes' => 'Reabrir inscrições',
+    'festival.inscricoes_fechadas_manual' => 'Inscrições fechadas. Pode reabri-las quando quiser.',
+    'festival.inscricoes_reabertas' => 'Inscrições reabertas. Voltam a seguir as datas definidas.',
 ];

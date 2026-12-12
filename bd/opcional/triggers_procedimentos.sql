@@ -124,6 +124,7 @@ BEGIN
   DECLARE v_ativo       BOOLEAN;
   DECLARE v_abrem       DATETIME;
   DECLARE v_fecham      DATETIME;
+  DECLARE v_suspensas   BOOLEAN;
   DECLARE v_capacidade  INT UNSIGNED;
   DECLARE v_preco       DECIMAL(10,2);
   DECLARE v_confirmadas INT DEFAULT 0;
@@ -145,15 +146,15 @@ BEGIN
   END IF;
 
   -- bloqueia o festival: serializa inscrições/pagamentos do mesmo festival
-  SELECT estado, ativo, inscricoes_abrem, inscricoes_fecham, capacidade, preco
-    INTO v_estado, v_ativo, v_abrem, v_fecham, v_capacidade, v_preco
+  SELECT estado, ativo, inscricoes_abrem, inscricoes_fecham, inscricoes_suspensas, capacidade, preco
+    INTO v_estado, v_ativo, v_abrem, v_fecham, v_suspensas, v_capacidade, v_preco
     FROM festival
    WHERE id_festival = p_festival
      FOR UPDATE;
   IF v_estado IS NULL THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'FESTIVAL_INEXISTENTE';
   END IF;
-  IF v_estado <> 'publicado' OR NOT v_ativo
+  IF v_estado <> 'publicado' OR NOT v_ativo OR v_suspensas
      OR NOW() NOT BETWEEN v_abrem AND v_fecham THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'INSCRICOES_FECHADAS';
   END IF;

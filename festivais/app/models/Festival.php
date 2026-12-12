@@ -37,7 +37,7 @@ class Festival extends Model
         $params[] = $offset;
         return $this->todos(
             "SELECT id_festival, nome, localizacao, data_inicio, data_fim, preco,
-                    lugares_disponiveis, inscricoes_abertas, inscricoes_abrem
+                    lugares_disponiveis, inscricoes_abertas, inscricoes_abrem, inscricoes_suspensas
                FROM vw_festivais_publicos
               WHERE $where
               ORDER BY data_inicio, nome

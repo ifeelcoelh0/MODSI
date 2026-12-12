@@ -24,8 +24,10 @@ SELECT f.id_festival,
        f.inscricoes_abrem,
        f.inscricoes_fecham,
        f.cancelamento_ate,
+       f.inscricoes_suspensas,
        CAST(f.capacidade AS SIGNED) - COALESCE(c.confirmadas, 0) AS lugares_disponiveis,
        (NOW() BETWEEN f.inscricoes_abrem AND f.inscricoes_fecham
+        AND NOT f.inscricoes_suspensas
         AND f.capacidade > COALESCE(c.confirmadas, 0))           AS inscricoes_abertas,
        u.nome AS organizador
   FROM festival f

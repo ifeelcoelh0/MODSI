@@ -6,7 +6,7 @@ Gerado a 2026-11-23 a partir da base local, depois de correr `bd/01`, `02` e `03
 |---|---|---|
 | [perfil](#perfil) | 2 | 4 |
 | [utilizador](#utilizador) | 8 | 15 |
-| [festival](#festival) | 15 | 6 |
+| [festival](#festival) | 16 | 6 |
 | [festival_staff](#festival_staff) | 4 | 6 |
 | [artista](#artista) | 4 | 12 |
 | [festival_artista](#festival_artista) | 2 | 17 |
@@ -16,7 +16,7 @@ Gerado a 2026-11-23 a partir da base local, depois de correr `bd/01`, `02` e `03
 | [pagamento](#pagamento) | 7 | 18 |
 | [bilhete](#bilhete) | 5 | 16 |
 | [entrada](#entrada) | 4 | 5 |
-| **Total** | 69 | 144 |
+| **Total** | 70 | 144 |
 
 ## perfil
 
@@ -77,7 +77,7 @@ Contas de todos os perfis. Palavra-passe de demonstração: `Demo1234!` (só o *
 
 ## festival
 
-`estado` é gerido pelo Organizador; `ativo` é gerido pelo Administrador (RN03).
+`estado` é gerido pelo Organizador; `ativo` é gerido pelo Administrador (RN03). `inscricoes_suspensas` permite ao Organizador fechar as inscrições sem mexer nas datas (US16).
 
 **Colunas**
 
@@ -93,6 +93,7 @@ Contas de todos os perfis. Palavra-passe de demonstração: `Demo1234!` (só o *
 | `inscricoes_abrem` | datetime |  | não |  |
 | `inscricoes_fecham` | datetime |  | não |  |
 | `cancelamento_ate` | datetime |  | não |  |
+| `inscricoes_suspensas` | tinyint(1) |  | não | 0 |
 | `capacidade` | int unsigned |  | não |  |
 | `preco` | decimal(10,2) |  | não | 0.00 |
 | `estado` | enum('rascunho','publicado','cancelado','terminado') | índice | não | rascunho |
@@ -101,14 +102,14 @@ Contas de todos os perfis. Palavra-passe de demonstração: `Demo1234!` (só o *
 
 **Linhas (6)**
 
-| id_festival | id_organizador | nome | descricao | localizacao | data_inicio | data_fim | inscricoes_abrem | inscricoes_fecham | cancelamento_ate | capacidade | preco | estado | ativo | criado_em |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2 | Sons do Douro | Três dias de música à beira-rio, com pop, … | Peso da Régua | 2026-11-22 | 2026-11-24 | 2026-09-24 10:00:00 | 2026-11-21 23:59:59 | 2026-11-16 23:59:59 | 500 | 35.00 | publicado | 1 | 2026-08-25 14:45:07 |
-| 2 | 2 | Atlântico Fest | Festival de verão junto ao mar, com pop, i… | Matosinhos | 2026-12-23 | 2026-12-25 | 2026-11-13 10:00:00 | 2026-12-18 23:59:59 | 2026-12-13 23:59:59 | 1000 | 49.90 | publicado | 1 | 2026-11-03 14:45:07 |
-| 3 | 3 | Noites de Jazz de Braga | Duas noites de jazz num auditório histórico. | Braga | 2027-01-22 | 2027-01-23 | 2026-12-03 10:00:00 | 2027-01-17 23:59:59 | 2027-01-12 23:59:59 | 300 | 25.00 | rascunho | 1 | 2026-11-18 14:45:07 |
-| 4 | 2 | Rock na Serra | Rock e hard rock em plena serra. | Seia | 2026-09-24 | 2026-09-26 | 2026-07-26 10:00:00 | 2026-09-22 23:59:59 | 2026-09-14 23:59:59 | 800 | 30.00 | terminado | 1 | 2026-06-26 14:45:07 |
-| 5 | 3 | Eletrónica Algarve | Música eletrónica junto à praia. | Portimão | 2027-01-07 | 2027-01-09 | 2026-11-18 10:00:00 | 2027-01-02 23:59:59 | 2026-12-28 23:59:59 | 2000 | 40.00 | publicado | 0 | 2026-11-08 14:45:07 |
-| 6 | 3 | Acústico no Jardim | Concertos acústicos ao fim da tarde, com l… | Coimbra | 2026-12-08 | 2026-12-08 | 2026-11-03 10:00:00 | 2026-12-03 23:59:59 | 2026-11-28 23:59:59 | 3 | 10.00 | publicado | 1 | 2026-10-29 14:45:07 |
+| id_festival | id_organizador | nome | descricao | localizacao | data_inicio | data_fim | inscricoes_abrem | inscricoes_fecham | cancelamento_ate | inscricoes_suspensas | capacidade | preco | estado | ativo | criado_em |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2 | Sons do Douro | Três dias de música à beira-rio, com pop, … | Peso da Régua | 2026-11-22 | 2026-11-24 | 2026-09-24 10:00:00 | 2026-11-21 23:59:59 | 2026-11-16 23:59:59 | 0 | 500 | 35.00 | publicado | 1 | 2026-08-25 14:45:07 |
+| 2 | 2 | Atlântico Fest | Festival de verão junto ao mar, com pop, i… | Matosinhos | 2026-12-23 | 2026-12-25 | 2026-11-13 10:00:00 | 2026-12-18 23:59:59 | 2026-12-13 23:59:59 | 0 | 1000 | 49.90 | publicado | 1 | 2026-11-03 14:45:07 |
+| 3 | 3 | Noites de Jazz de Braga | Duas noites de jazz num auditório histórico. | Braga | 2027-01-22 | 2027-01-23 | 2026-12-03 10:00:00 | 2027-01-17 23:59:59 | 2027-01-12 23:59:59 | 0 | 300 | 25.00 | rascunho | 1 | 2026-11-18 14:45:07 |
+| 4 | 2 | Rock na Serra | Rock e hard rock em plena serra. | Seia | 2026-09-24 | 2026-09-26 | 2026-07-26 10:00:00 | 2026-09-22 23:59:59 | 2026-09-14 23:59:59 | 0 | 800 | 30.00 | terminado | 1 | 2026-06-26 14:45:07 |
+| 5 | 3 | Eletrónica Algarve | Música eletrónica junto à praia. | Portimão | 2027-01-07 | 2027-01-09 | 2026-11-18 10:00:00 | 2027-01-02 23:59:59 | 2026-12-28 23:59:59 | 0 | 2000 | 40.00 | publicado | 0 | 2026-11-08 14:45:07 |
+| 6 | 3 | Acústico no Jardim | Concertos acústicos ao fim da tarde, com l… | Coimbra | 2026-12-08 | 2026-12-08 | 2026-11-03 10:00:00 | 2026-12-03 23:59:59 | 2026-11-28 23:59:59 | 0 | 3 | 10.00 | publicado | 1 | 2026-10-29 14:45:07 |
 
 ## festival_staff
 

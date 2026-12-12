@@ -13,7 +13,7 @@ Compatível com MySQL 5.7+ e MariaDB 10.2+ (o do XAMPP). As restrições `CHECK`
 | `02_vistas.sql` | local e servidor | 6 vistas `vw_*` usadas pela aplicação |
 | `03_dados_exemplo.sql` | local e servidor | dados de demonstração, com datas relativas ao dia de execução |
 | `04_consultas.sql` | referência | consultas e sequências das transações por caso de uso (UC01–UC31), para passar para o PHP |
-| `05_testes.sql` | só local | 56 testes às restrições e à coerência dos dados (**altera os dados**) |
+| `05_testes.sql` | só local | 60 testes às restrições e à coerência dos dados (**altera os dados**) |
 | `opcional/triggers_procedimentos.sql` | não usado | versão com a lógica dentro da BD, para mais tarde, se o servidor o permitir. Criar triggers exige privilégio SUPER ou `log_bin_trust_function_creators = 1` (com um utilizador normal dá o erro 1419) |
 
 ## Executar em local
@@ -31,13 +31,14 @@ Depois dos testes, voltem a correr os passos 01 a 03 para repor os dados.
 
 **phpMyAdmin**: criem a base de dados, selecionem-na e importem o 01, o 02 e o 03, por esta ordem.
 
-**Servidor final**: selecionem a base de dados que vos derem e importem o 01, o 02 e o 03. Se o servidor não deixar criar vistas, importem só o 01 e o 03; as consultas das vistas passam então para os Models do PHP.
+**Servidor final**: selecionem a base de dados que vos derem e importem o 01, o 02 e o 03, ou só o `servidor/importar_no_servidor.sql`, que junta os três. Se o servidor não deixar criar vistas, importem só o 01 e o 03; as consultas das vistas passam então para os Models do PHP.
 
 ## Atualizar uma base que já existe
 
-Em 12/12/2026 entrou o método de pagamento `presencial` (US15). A forma mais simples é voltar a correr o 01, o 02 e o 03. Para manter os dados que lá estão:
+Em 12/12/2026 entraram o método de pagamento `presencial` (US15) e a coluna `festival.inscricoes_suspensas`, para o fecho manual das inscrições (US16). A forma mais simples é voltar a correr o 01, o 02 e o 03. Para manter os dados que lá estão:
 
 ```sql
+ALTER TABLE festival ADD COLUMN inscricoes_suspensas BOOLEAN NOT NULL DEFAULT FALSE AFTER cancelamento_ate;
 ALTER TABLE pagamento MODIFY metodo ENUM('cartao','mbway','multibanco','presencial') NOT NULL;
 ```
 
@@ -58,7 +59,7 @@ O resto fica a cargo do PHP. As consultas exatas estão no `04_consultas.sql`.
 | Regra | Onde |
 |---|---|
 | RN01/RN02 perfil e conta ativa em cada pedido | sessão + verificação no Controller |
-| RN03/RN05 festival publicado, ativo, dentro do período e com lugares | UC10, em transação |
+| RN03/RN05 festival publicado, ativo, dentro do período, sem fecho manual e com lugares | UC10, em transação |
 | RN04 o organizador só mexe nos seus festivais | `WHERE id_organizador = :sessao` |
 | RN07 valor = preço no momento da inscrição | UC10 |
 | RN08/RN09 pagamento, confirmação e bilhete juntos | UC11, em transação |

@@ -8,8 +8,8 @@
 // Base de dados (os mesmos dados de acesso do phpmyadmin.dee.isep.ipp.pt)
 define('DB_HOST', 'localhost');
 define('DB_PORT', 3306);
-define('DB_NAME', '1211154');          // nome da base de dados do grupo (coluna da esquerda no phpMyAdmin)
-define('DB_USER', '1211154');          // utilizador do phpMyAdmin
+define('DB_NAME', 'NOME-DA-BASE');     // nome da base de dados do grupo (coluna da esquerda no phpMyAdmin)
+define('DB_USER', 'UTILIZADOR');       // utilizador do phpMyAdmin
 define('DB_PASS', 'ESCREVER-AQUI');    // palavra-passe do phpMyAdmin
 
 // true só enquanto se testa a instalação (mostra os erros no ecrã); depois false

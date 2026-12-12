@@ -96,10 +96,10 @@ SELECT id_utilizador, nome, password_hash, perfil_codigo, idioma, ativo
 -- UC10 — Inscrever-se  (TRANSAÇÃO no PHP; RN05, RN06, RN07)
 --   0. Na sessão: perfil = PARTICIPANTE e conta ativa (RN01, RN02).
 --   1. Bloquear o festival (serializa inscrições e pagamentos do festival):
---      SELECT estado, ativo, inscricoes_abrem, inscricoes_fecham, capacidade, preco
+--      SELECT estado, ativo, inscricoes_abrem, inscricoes_fecham, inscricoes_suspensas, capacidade, preco
 --        FROM festival WHERE id_festival = :festival FOR UPDATE;
 --      -> sem linha: FESTIVAL_INEXISTENTE
---      -> estado <> 'publicado' OU NOT ativo OU agora fora do período: INSCRICOES_FECHADAS
+--      -> estado <> 'publicado' OU NOT ativo OU suspensas OU agora fora do período: INSCRICOES_FECHADAS
 --   2. SELECT COUNT(*) FROM inscricao WHERE id_festival = :festival AND estado = 'confirmada';
 --      -> >= capacidade: LOTACAO_ESGOTADA
 --   3. SELECT id_inscricao FROM inscricao

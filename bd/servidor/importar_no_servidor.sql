@@ -1,15 +1,14 @@
 -- =====================================================================
 --  Sistema de Gestão de Festivais — IMPORTAÇÃO NO SERVIDOR DO ISEP
---  phpmyadmin.dee.isep.ipp.pt (MariaDB 10.11) — base de dados: 1211154
+--  phpmyadmin.dee.isep.ipp.pt (MariaDB 10.11)
 --
---  Como usar: phpMyAdmin → separador "Importar" → escolher este ficheiro
---  → "Importar". A linha USE abaixo escolhe a base de dados do grupo.
+--  Como usar: no phpMyAdmin, seleciona a base de dados do grupo (coluna
+--  da esquerda), abre o separador "Importar", escolhe este ficheiro e
+--  carrega em "Importar".
 --  Junta 01_esquema.sql + 02_vistas.sql + 03_dados_exemplo.sql.
 --  ATENÇÃO: apaga e recria as tabelas da aplicação (os dados voltam ao
 --  estado inicial). Ficheiro gerado por gerar.sh — alterar os 01–03.
 -- =====================================================================
-
-USE `1211154`;
 
 -- >>>>>>>>>>>>>>>> 01_esquema.sql <<<<<<<<<<<<<<<<
 -- =====================================================================
@@ -79,6 +78,7 @@ CREATE TABLE festival (
   inscricoes_abrem   DATETIME        NOT NULL,
   inscricoes_fecham  DATETIME        NOT NULL,
   cancelamento_ate   DATETIME        NOT NULL,
+  inscricoes_suspensas BOOLEAN       NOT NULL DEFAULT FALSE,   -- fecho manual pelo organizador (US16)
   capacidade         INT UNSIGNED    NOT NULL,
   preco              DECIMAL(10,2)   NOT NULL DEFAULT 0.00,
   estado             ENUM('rascunho','publicado','cancelado','terminado')
@@ -296,8 +296,10 @@ SELECT f.id_festival,
        f.inscricoes_abrem,
        f.inscricoes_fecham,
        f.cancelamento_ate,
+       f.inscricoes_suspensas,
        CAST(f.capacidade AS SIGNED) - COALESCE(c.confirmadas, 0) AS lugares_disponiveis,
        (NOW() BETWEEN f.inscricoes_abrem AND f.inscricoes_fecham
+        AND NOT f.inscricoes_suspensas
         AND f.capacidade > COALESCE(c.confirmadas, 0))           AS inscricoes_abertas,
        u.nome AS organizador
   FROM festival f

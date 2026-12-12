@@ -65,6 +65,7 @@ CREATE TABLE festival (
   inscricoes_abrem   DATETIME        NOT NULL,
   inscricoes_fecham  DATETIME        NOT NULL,
   cancelamento_ate   DATETIME        NOT NULL,
+  inscricoes_suspensas BOOLEAN       NOT NULL DEFAULT FALSE,   -- fecho manual pelo organizador (US16)
   capacidade         INT UNSIGNED    NOT NULL,
   preco              DECIMAL(10,2)   NOT NULL DEFAULT 0.00,
   estado             ENUM('rascunho','publicado','cancelado','terminado')

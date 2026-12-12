@@ -421,4 +421,13 @@ return [
     'pagamento.registar' => 'Record payment',
     'pagamento.confirmar_registo' => 'Confirm that {nome} paid {valor}? The registration will be confirmed and the ticket issued.',
     'pagamento.registado_organizador' => 'Payment recorded. The registration is confirmed and the participant has a ticket.',
+    // US16 fecho manual das inscrições
+    'festival.inscricoes_fechadas_org' => 'Registration closed by the organiser',
+    'festival.inscricoes_seguem_datas' => 'Following the set dates',
+    'festival.inscricoes_ajuda_abertas' => 'Registration opens and closes on the dates in the form. If you need to stop it earlier, close it here.',
+    'festival.inscricoes_ajuda_fechadas' => 'Nobody can register until you reopen it. Existing registrations are not affected.',
+    'festival.fechar_inscricoes' => 'Close registration now',
+    'festival.reabrir_inscricoes' => 'Reopen registration',
+    'festival.inscricoes_fechadas_manual' => 'Registration closed. You can reopen it at any time.',
+    'festival.inscricoes_reabertas' => 'Registration reopened. It follows the set dates again.',
 ];

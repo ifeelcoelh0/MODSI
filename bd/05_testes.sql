@@ -230,6 +230,14 @@ CALL t_valor('US15 inscrição paga mostra o método',
   (SELECT pagamento_metodo FROM vw_inscricoes_detalhe WHERE id_inscricao = 1), 'cartao');
 CALL t_valor('US15 inscrição sem pagamento aprovado',
   (SELECT COUNT(*) FROM vw_inscricoes_detalhe WHERE estado = 'pendente' AND pago_em IS NOT NULL), '0');
+CALL t_sql('US16 fechar inscrições à mão',
+  'UPDATE festival SET inscricoes_suspensas = TRUE WHERE id_festival = 2', NULL);
+CALL t_valor('US16 festival com inscrições fechadas à mão',
+  (SELECT inscricoes_abertas FROM vw_festivais_publicos WHERE id_festival = 2), '0');
+CALL t_sql('US16 reabrir inscrições',
+  'UPDATE festival SET inscricoes_suspensas = FALSE WHERE id_festival = 2', NULL);
+CALL t_valor('US16 festival reaberto volta a aceitar inscrições',
+  (SELECT inscricoes_abertas FROM vw_festivais_publicos WHERE id_festival = 2), '1');
 CALL t_valor('Indicadores: pagamentos recusados',
   (SELECT pagamentos_recusados FROM vw_indicadores_globais), '3');
 

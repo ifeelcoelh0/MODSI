@@ -13,7 +13,7 @@ class Inscricao extends Model
     {
         return $this->transacao(function (PDO $pdo) use ($idParticipante, $idFestival) {
             $f = $this->um(
-                'SELECT estado, ativo, inscricoes_abrem, inscricoes_fecham, capacidade, preco
+                'SELECT estado, ativo, inscricoes_abrem, inscricoes_fecham, inscricoes_suspensas, capacidade, preco
                    FROM festival WHERE id_festival = ? FOR UPDATE',
                 [$idFestival]
             );
@@ -21,7 +21,7 @@ class Inscricao extends Model
                 throw new NegocioException('FESTIVAL_INEXISTENTE');
             }
             $agora = date('Y-m-d H:i:s');
-            if ($f['estado'] !== 'publicado' || !$f['ativo']
+            if ($f['estado'] !== 'publicado' || !$f['ativo'] || $f['inscricoes_suspensas']
                 || $agora < $f['inscricoes_abrem'] || $agora > $f['inscricoes_fecham']) {
                 throw new NegocioException('INSCRICOES_FECHADAS');
             }

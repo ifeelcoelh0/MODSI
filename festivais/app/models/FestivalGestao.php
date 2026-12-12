@@ -163,6 +163,16 @@ class FestivalGestao extends Model
         return $t['para'];
     }
 
+    /** US16 — fechar ou reabrir as inscrições à mão, sem mexer nas datas. */
+    public function suspenderInscricoes(int $idFestival, int $idOrganizador, bool $suspender): void
+    {
+        $this->executar(
+            "UPDATE festival SET inscricoes_suspensas = ?
+              WHERE id_festival = ? AND id_organizador = ? AND estado IN ('rascunho', 'publicado')",
+            [$suspender ? 1 : 0, $idFestival, $idOrganizador]
+        );
+    }
+
     // ------------------------------------------------------------------
     //  Administrador
     // ------------------------------------------------------------------
