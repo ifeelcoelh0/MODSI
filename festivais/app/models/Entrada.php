@@ -147,12 +147,16 @@ class Entrada extends Model
     }
 
     /** UC26 — histórico de entradas. */
-    public function historico(int $idFestival): array
+    /** UC26 — com pesquisa opcional pelo nome do participante (US26). */
+    public function historico(int $idFestival, string $pesquisa = ''): array
     {
-        return $this->todos(
-            'SELECT validada_em, participante, staff FROM vw_entradas_detalhe WHERE id_festival = ? ORDER BY validada_em DESC',
-            [$idFestival]
-        );
+        $sql = 'SELECT validada_em, participante, staff FROM vw_entradas_detalhe WHERE id_festival = ?';
+        $params = [$idFestival];
+        if ($pesquisa !== '') {
+            $sql .= " AND participante LIKE CONCAT('%', ?, '%')";
+            $params[] = $pesquisa;
+        }
+        return $this->todos($sql . ' ORDER BY validada_em DESC', $params);
     }
 
     public function contadores(int $idFestival): array

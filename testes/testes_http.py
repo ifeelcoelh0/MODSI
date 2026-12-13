@@ -876,6 +876,10 @@ def testes_ciclo_completo(base, args):
     # histórico e leitura do QR
     r = staff.get("staff/entradas", id=fid)
     teste("UC26", "histórico mostra as entradas registadas", r.status == 200 and r.tem("Participante Teste"))
+    r = staff.get("staff/entradas", id=fid, pesquisa="Participante Teste")
+    teste("UC26 US26", "pesquisa no histórico encontra o participante", r.status == 200 and r.tem("Participante Teste"))
+    r = staff.get("staff/entradas", id=fid, pesquisa="Ninguem Com Este Nome")
+    teste("UC26 US26", "pesquisa sem resultados avisa", r.tem(T("staff.sem_resultados_entradas")) and not r.tem("Participante Teste"))
     r = staff.get("staff/ler", c=cod1, seguir=False)
     teste("UC24", "endereço do QR leva o Staff associado à validação do festival",
           r.status in (301, 302, 303) and ("staff/festival" in unquote(r.r.headers.get("Location", ""))), r.r.headers.get("Location", ""))

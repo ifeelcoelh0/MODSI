@@ -436,4 +436,7 @@ return [
     'erro.ARTISTA_PARTILHADO' => 'Este artista também está em festivais de outros organizadores e não pode ser editado aqui.',
     // US22 email no perfil
     'perfil.email_ajuda' => 'É com este email que entra na plataforma.',
+    // US26 pesquisa no histórico de entradas
+    'staff.pesquisar_entradas' => 'Procurar participante',
+    'staff.sem_resultados_entradas' => 'Nenhuma entrada corresponde à pesquisa.',
 ];

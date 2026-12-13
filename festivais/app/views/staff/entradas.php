@@ -1,9 +1,18 @@
-<?php /** UC26 @var array $f  @var array $entradas  @var array $contadores */
+<?php /** UC26 @var array $f  @var array $entradas  @var array $contadores  @var string $pesquisa */
 require APP . '/views/staff/_menu.php';
 ?>
-<p><?= e(t('staff.contador', ['entradas' => $contadores['entradas'], 'confirmadas' => $contadores['confirmadas']])) ?></p>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <p class="mb-0"><?= e(t('staff.contador', ['entradas' => $contadores['entradas'], 'confirmadas' => $contadores['confirmadas']])) ?></p>
+  <form class="d-flex gap-2" method="get" action="<?= e(url()) ?>" role="search">
+    <input type="hidden" name="r" value="staff/entradas">
+    <input type="hidden" name="id" value="<?= (int) $f['id_festival'] ?>">
+    <input class="form-control form-control-sm" type="search" name="pesquisa" value="<?= e($pesquisa) ?>"
+           placeholder="<?= e(t('staff.pesquisar_entradas')) ?>" aria-label="<?= e(t('staff.pesquisar_entradas')) ?>" maxlength="100">
+    <button class="btn btn-sm btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+  </form>
+</div>
 <?php if (!$entradas): ?>
-  <div class="alert alert-light border text-center py-4"><?= e(t('staff.sem_entradas')) ?></div>
+  <div class="alert alert-light border text-center py-4"><?= e(t($pesquisa !== '' ? 'staff.sem_resultados_entradas' : 'staff.sem_entradas')) ?></div>
 <?php else: ?>
   <div class="table-responsive">
     <table class="table table-sm align-middle">

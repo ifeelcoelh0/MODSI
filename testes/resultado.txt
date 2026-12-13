@@ -202,49 +202,51 @@ T200	RNF acesso	OK	visitante não usa a validação de entradas
 T201	UC24	OK	bilhete de outro festival é recusado
 T202	UC24	OK	bilhete de festival que não decorre hoje é recusado
 T203	UC26	OK	histórico mostra as entradas registadas
-T204	UC24	OK	endereço do QR leva o Staff associado à validação do festival
-T205	UC24 RN12	OK	endereço do QR com Staff não associado: recusa
-T206	UC13	OK	participante que abre o QR vê só a informação do bilhete
-T207	UC24	OK	o endereço do QR sem sessão pede login
-T208	UC16	OK	cancelar festival publicado
-T209	UC17	OK	festival cancelado já não se edita
-T210	UC16	OK	festival cancelado não volta a ser publicado
-T211	UC04	OK	festival cancelado deixa de ser público
-T212	UC16	OK	terminar festival publicado
-T213	UC10	OK	festival terminado não aceita inscrições
-T214	UC31	OK	dashboard de indicadores globais
-T215	UC27	OK	lista de utilizadores
-T216	UC27	OK	filtro por perfil
-T217	UC27	OK	pesquisa por nome/email
-T218	RNF acesso	OK	participante1 não acede a admin/index (403)
-T219	RNF acesso	OK	organizador1 não acede a admin/utilizadores (403)
-T220	RNF acesso	OK	staff1 não acede a admin/festivais (403)
-T221	UC27	OK	criar conta com perfil à escolha
-T222	UC27 RN01	OK	email repetido é recusado
-T223	UC27	OK	perfil inexistente é recusado
-T224	RNF02	OK	a palavra-passe é guardada como hash (nunca em texto)
-T225	UC27 RN02	OK	conta desativada (checkbox desligado) deixa de iniciar sessão
-T226	UC28	OK	atribuir perfil Participante: a conta passa a entrar na área do participante
-T227	UC27	OK	o administrador não pode desativar a própria conta
-T228	UC28	OK	retirar o perfil Organizador a quem tem festivais publicados é recusado
-T229	UC29	OK	lista todos os festivais, em qualquer estado
-T230	UC29	OK	filtro por estado
-T231	UC30	OK	desativar festival
-T232	UC30 RN03	OK	festival desativado desaparece da lista pública
-T233	UC30 RN03	OK	festival desativado deixa de abrir ao público
-T234	UC30 RN03	OK	festival desativado não aceita inscrições
-T235	UC30	OK	reativar festival
-T236	UC30	OK	festival reativado volta à lista pública
-T237	RNF CSRF	OK	ativar/desativar sem CSRF é rejeitado (419)
-T238	UC31	OK	indicadores continuam a carregar com os dados criados nos testes
-T239	RNF Segurança	OK	páginas declaram charset UTF-8
-T240	RNF Segurança	OK	ficheiro interno 'app/config/config.php' não é descarregável
-T241	RNF Segurança	OK	ficheiro interno 'app/core/App.php' não é descarregável
-T242	RNF Segurança	OK	ficheiro interno 'app/lang/pt.php' não é descarregável
-T243	RNF Segurança	OK	ficheiro interno '.htaccess' não é descarregável
-T244	RNF Segurança	OK	listagem de diretórios desativada
-T245	RNF Segurança	OK	parâmetro id com SQL é tratado como inválido
-T246	RNF08	OK	?lang=en muda a interface para inglês
+T204	UC26 US26	OK	pesquisa no histórico encontra o participante
+T205	UC26 US26	OK	pesquisa sem resultados avisa
+T206	UC24	OK	endereço do QR leva o Staff associado à validação do festival
+T207	UC24 RN12	OK	endereço do QR com Staff não associado: recusa
+T208	UC13	OK	participante que abre o QR vê só a informação do bilhete
+T209	UC24	OK	o endereço do QR sem sessão pede login
+T210	UC16	OK	cancelar festival publicado
+T211	UC17	OK	festival cancelado já não se edita
+T212	UC16	OK	festival cancelado não volta a ser publicado
+T213	UC04	OK	festival cancelado deixa de ser público
+T214	UC16	OK	terminar festival publicado
+T215	UC10	OK	festival terminado não aceita inscrições
+T216	UC31	OK	dashboard de indicadores globais
+T217	UC27	OK	lista de utilizadores
+T218	UC27	OK	filtro por perfil
+T219	UC27	OK	pesquisa por nome/email
+T220	RNF acesso	OK	participante1 não acede a admin/index (403)
+T221	RNF acesso	OK	organizador1 não acede a admin/utilizadores (403)
+T222	RNF acesso	OK	staff1 não acede a admin/festivais (403)
+T223	UC27	OK	criar conta com perfil à escolha
+T224	UC27 RN01	OK	email repetido é recusado
+T225	UC27	OK	perfil inexistente é recusado
+T226	RNF02	OK	a palavra-passe é guardada como hash (nunca em texto)
+T227	UC27 RN02	OK	conta desativada (checkbox desligado) deixa de iniciar sessão
+T228	UC28	OK	atribuir perfil Participante: a conta passa a entrar na área do participante
+T229	UC27	OK	o administrador não pode desativar a própria conta
+T230	UC28	OK	retirar o perfil Organizador a quem tem festivais publicados é recusado
+T231	UC29	OK	lista todos os festivais, em qualquer estado
+T232	UC29	OK	filtro por estado
+T233	UC30	OK	desativar festival
+T234	UC30 RN03	OK	festival desativado desaparece da lista pública
+T235	UC30 RN03	OK	festival desativado deixa de abrir ao público
+T236	UC30 RN03	OK	festival desativado não aceita inscrições
+T237	UC30	OK	reativar festival
+T238	UC30	OK	festival reativado volta à lista pública
+T239	RNF CSRF	OK	ativar/desativar sem CSRF é rejeitado (419)
+T240	UC31	OK	indicadores continuam a carregar com os dados criados nos testes
+T241	RNF Segurança	OK	páginas declaram charset UTF-8
+T242	RNF Segurança	OK	ficheiro interno 'app/config/config.php' não é descarregável
+T243	RNF Segurança	OK	ficheiro interno 'app/core/App.php' não é descarregável
+T244	RNF Segurança	OK	ficheiro interno 'app/lang/pt.php' não é descarregável
+T245	RNF Segurança	OK	ficheiro interno '.htaccess' não é descarregável
+T246	RNF Segurança	OK	listagem de diretórios desativada
+T247	RNF Segurança	OK	parâmetro id com SQL é tratado como inválido
+T248	RNF08	OK	?lang=en muda a interface para inglês
 
 ======================================================================
-Total: 246   OK: 246   FALHAS: 0   (4.5 s)
+Total: 248   OK: 248   FALHAS: 0   (4.2 s)

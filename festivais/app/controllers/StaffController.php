@@ -85,11 +85,13 @@ class StaffController extends Controller
     {
         [, $f] = $this->meuFestival();
         $modelo = new Entrada();
+        $pesquisa = mb_substr($this->texto('pesquisa'), 0, 100);
         $this->render('staff/entradas', [
             'titulo'     => t('staff.historico') . ' · ' . $f['nome'],
             'f'          => $f,
             'separador'  => 'entradas',
-            'entradas'   => $modelo->historico((int) $f['id_festival']),
+            'pesquisa'   => $pesquisa,
+            'entradas'   => $modelo->historico((int) $f['id_festival'], $pesquisa),
             'contadores' => $modelo->contadores((int) $f['id_festival']),
         ]);
     }
