@@ -109,9 +109,8 @@ $iconesToast = ['success' => 'bi-check-circle-fill text-success', 'danger' => 'b
 </main>
 
 <footer class="rodape border-top py-3 mt-auto">
-  <div class="container small text-muted d-flex justify-content-between flex-wrap gap-2">
-    <span><?= e(t('app.nome')) ?> · MODSI 2026/2027 · ISEP</span>
-    <span><?= e(t('app.pagamentos_simulados')) ?></span>
+  <div class="container small text-muted text-center">
+    <?= e(t('app.nome')) ?> · MODSI 2026/2027 · ISEP
   </div>
 </footer>
 
