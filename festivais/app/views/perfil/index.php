@@ -10,7 +10,10 @@
           <?= csrf_campo() ?>
           <div class="mb-3">
             <label class="form-label" for="email"><?= e(t('campo.email')) ?></label>
-            <input class="form-control" id="email" value="<?= e($u['email']) ?>" disabled>
+            <input class="form-control<?= erro_classe($erros, 'email') ?>" type="email" id="email" name="email"
+                   value="<?= valor($dados, 'email') ?>" maxlength="254" autocomplete="email" required>
+            <?= erro_msg($erros, 'email') ?>
+            <div class="form-text"><?= e(t('perfil.email_ajuda')) ?></div>
           </div>
           <div class="mb-3">
             <label class="form-label" for="nome"><?= e(t('campo.nome')) ?></label>

@@ -5,24 +5,35 @@ class PerfilController extends Controller
     public function index(): void
     {
         $u = $this->exigirLogin();
-        $dados = ['nome' => $u['nome'], 'idioma' => $u['idioma']];
+        $dados = ['nome' => $u['nome'], 'email' => $u['email'], 'idioma' => $u['idioma']];
         $erros = [];
 
         if ($this->ePost()) {
-            $dados = ['nome' => $this->texto('nome'), 'idioma' => $this->texto('idioma')];
+            $dados = ['nome' => $this->texto('nome'), 'email' => $this->texto('email'), 'idioma' => $this->texto('idioma')];
+            $modelo = new Utilizador();
             $erro = Validacao::nome($dados['nome']);
             if ($erro) {
                 $erros['nome'] = $erro;
+            }
+            $erro = Validacao::email($dados['email']);
+            if ($erro) {
+                $erros['email'] = $erro;
+            } elseif ($modelo->emailExiste($dados['email'], (int) $u['id_utilizador'])) {
+                $erros['email'] = t('erro.EMAIL_JA_REGISTADO');
             }
             if (!Validacao::idioma($dados['idioma'])) {
                 $erros['idioma'] = t('validacao.idioma');
             }
             if (!$erros) {
-                (new Utilizador())->atualizarPerfil((int) $u['id_utilizador'], $dados['nome'], $dados['idioma']);
-                $_SESSION['idioma'] = $dados['idioma'];
-                Lang::iniciar();
-                flash('success', t('perfil.atualizado'));
-                redirecionar('perfil/index');
+                try {
+                    $modelo->atualizarPerfil((int) $u['id_utilizador'], $dados['nome'], $dados['email'], $dados['idioma']);
+                    $_SESSION['idioma'] = $dados['idioma'];
+                    Lang::iniciar();
+                    flash('success', t('perfil.atualizado'));
+                    redirecionar('perfil/index');
+                } catch (NegocioException $e) {     // dois pedidos ao mesmo tempo com o mesmo email
+                    $erros['email'] = $e->mensagem();
+                }
             }
         }
 
@@ -53,7 +64,7 @@ class PerfilController extends Controller
 
         $this->render('perfil/index', [
             'titulo' => t('menu.meu_perfil'), 'u' => $u,
-            'dados' => ['nome' => $u['nome'], 'idioma' => $u['idioma']],
+            'dados' => ['nome' => $u['nome'], 'email' => $u['email'], 'idioma' => $u['idioma']],
             'erros' => [], 'errosPassword' => $errosPassword,
         ]);
     }

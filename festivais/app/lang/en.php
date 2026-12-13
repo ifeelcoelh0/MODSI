@@ -434,4 +434,6 @@ return [
     'artista.editar' => 'Edit details',
     'artista.partilhado' => 'Also listed in other organisers\' festivals, so it cannot be edited here.',
     'erro.ARTISTA_PARTILHADO' => 'This artist is also in other organisers\' festivals and cannot be edited here.',
+    // US22 email no perfil
+    'perfil.email_ajuda' => 'This is the email you use to sign in.',
 ];

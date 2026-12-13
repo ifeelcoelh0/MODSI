@@ -40,10 +40,20 @@ class Utilizador extends Model
         return (int) $this->pdo()->lastInsertId();
     }
 
-    /** UC09 */
-    public function atualizarPerfil(int $id, string $nome, string $idioma): void
+    /** UC09 — o email continua único (UNIQUE na tabela). */
+    public function atualizarPerfil(int $id, string $nome, string $email, string $idioma): void
     {
-        $this->executar('UPDATE utilizador SET nome = ?, idioma = ? WHERE id_utilizador = ?', [$nome, $idioma, $id]);
+        try {
+            $this->executar(
+                'UPDATE utilizador SET nome = ?, email = ?, idioma = ? WHERE id_utilizador = ?',
+                [$nome, $email, $idioma, $id]
+            );
+        } catch (PDOException $e) {
+            if ($this->eDuplicado($e)) {
+                throw new NegocioException('EMAIL_JA_REGISTADO');
+            }
+            throw $e;
+        }
     }
 
     public function definirIdioma(int $id, string $idioma): void
