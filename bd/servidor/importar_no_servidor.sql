@@ -676,3 +676,211 @@ INSERT INTO entrada (id_bilhete, id_staff, validada_em) VALUES
   ( 3, 4, TIMESTAMP(@hoje - INTERVAL 1 DAY, '21:05:00')),
   (12, 5, TIMESTAMP(@hoje - INTERVAL 60 DAY, '19:45:00')),
   (13, 5, TIMESTAMP(@hoje - INTERVAL 60 DAY, '20:10:00'));
+
+-- =====================================================================
+--  Festivais de techno (dados reais, para a demonstração)
+--
+--  Três festivais do Óscar (organizador1) com palcos, artistas e
+--  horários tirados de edições reais. As datas continuam relativas ao
+--  dia da importação; só os nomes, os palcos e a ordem dos sets vêm
+--  dos festivais verdadeiros.
+--    7 NEOPOP       palcos e dias da edição de 2025 (horas estimadas,
+--                   o festival não publicou horário por set)
+--    8 Awakenings   horário de sexta e sábado da edição de 2026
+--    9 Time Warp    horário dos Floors 1 e 2 da edição de 2024
+-- =====================================================================
+INSERT INTO festival (id_festival, id_organizador, nome, descricao, localizacao,
+                      data_inicio, data_fim, inscricoes_abrem, inscricoes_fecham,
+                      cancelamento_ate, capacidade, preco, estado, ativo, criado_em) VALUES
+  (7, 2, 'NEOPOP',
+      'Três noites de techno no Forte de Santiago da Barra, com dois palcos: Neo Stage e Anti Stage.',
+      'Viana do Castelo',
+      @hoje + INTERVAL 40 DAY, @hoje + INTERVAL 42 DAY,
+      TIMESTAMP(@hoje - INTERVAL 15 DAY, '10:00:00'), TIMESTAMP(@hoje + INTERVAL 35 DAY, '23:59:59'),
+      TIMESTAMP(@hoje + INTERVAL 30 DAY, '23:59:59'),
+      6000, 105.00, 'publicado', TRUE, NOW() - INTERVAL 30 DAY),
+  (8, 2, 'Awakenings Festival',
+      'Fim de semana de techno ao ar livre em Beekse Bergen. Programação carregada para sexta e sábado.',
+      'Hilvarenbeek (Países Baixos)',
+      @hoje + INTERVAL 55 DAY, @hoje + INTERVAL 57 DAY,
+      TIMESTAMP(@hoje - INTERVAL 12 DAY, '10:00:00'), TIMESTAMP(@hoje + INTERVAL 50 DAY, '23:59:59'),
+      TIMESTAMP(@hoje + INTERVAL 45 DAY, '23:59:59'),
+      40000, 234.95, 'publicado', TRUE, NOW() - INTERVAL 25 DAY),
+  (9, 2, 'Time Warp',
+      'Uma noite inteira de techno na Maimarkthalle, das 21h até de manhã, em vários floors.',
+      'Mannheim (Alemanha)',
+      @hoje + INTERVAL 70 DAY, @hoje + INTERVAL 71 DAY,
+      TIMESTAMP(@hoje - INTERVAL 8 DAY, '10:00:00'), TIMESTAMP(@hoje + INTERVAL 65 DAY, '23:59:59'),
+      TIMESTAMP(@hoje + INTERVAL 60 DAY, '23:59:59'),
+      20000, 89.00, 'publicado', TRUE, NOW() - INTERVAL 20 DAY);
+
+INSERT INTO palco (id_palco, id_festival, nome) VALUES
+  ( 9, 7, 'Neo Stage'),
+  (10, 7, 'Anti Stage'),
+  (11, 8, 'Area V'),
+  (12, 8, 'Area X'),
+  (13, 9, 'Floor 1'),
+  (14, 9, 'Floor 2');
+
+INSERT INTO artista (id_artista, nome, genero, biografia) VALUES
+  (13, 'I Hate Models',                 'Techno', 'DJ e produtor francês de techno industrial.'),
+  (14, 'Charlotte de Witte',            'Techno', 'DJ e produtora belga.'),
+  (15, 'Joseph Capriati b2b Freddy K',  'Techno', 'Set a dois.'),
+  (16, 'Peach',                         'House',  NULL),
+  (17, 'Aurora Halal',                  'Techno', NULL),
+  (18, 'BIIA',                          'Techno', NULL),
+  (19, 'Richie Hawtin',                 'Techno', 'DJ e produtor anglo-canadiano, também conhecido como Plastikman.'),
+  (20, 'Pan-Pot',                       'Techno', 'Dupla alemã de Berlim.'),
+  (21, 'KlangKuenstler',                'Techno', NULL),
+  (22, 'Steffi',                        'Techno', NULL),
+  (23, 'Ben Klock',                     'Techno', 'DJ alemão, residente do Berghain.'),
+  (24, 'Dax J',                         'Techno', NULL),
+  (25, 'Jeff Mills',                    'Techno', 'Um dos pioneiros do techno de Detroit.'),
+  (26, 'Rødhåd',                        'Techno', NULL),
+  (27, 'Sven Väth',                     'Techno', 'DJ alemão, fundador da Cocoon.'),
+  (28, 'Héctor Oaks',                   'Techno', NULL),
+  (29, 'Daria Kolosova b2b IMOGEN',     'Techno', 'Set a dois.'),
+  (30, 'Nina Kraviz',                   'Techno', NULL),
+  (31, 'Saidah',                        'Techno', NULL),
+  (32, 'Pegassi',                       'Techno', NULL),
+  (33, 'Patrick Mason',                 'Techno', NULL),
+  (34, 'Dj Gigola x Funk Tribu',        'Techno', 'Set a dois.'),
+  (35, 'Amelie Lens',                   'Techno', 'DJ e produtora belga.'),
+  (36, 'Bullzeye',                      'Techno', NULL),
+  (37, 'Elli Acula',                    'Techno', NULL),
+  (38, 'Marrøn',                        'Techno', NULL),
+  (39, 'DJ Rush',                       'Techno', NULL),
+  (40, 'Speedy J',                      'Techno', NULL),
+  (41, 'Benja & Franc Fala',            'House',  'Set a dois.'),
+  (42, 'Adam Ten',                      'House',  NULL),
+  (43, 'Miss Monique',                  'Techno', NULL),
+  (44, 'Enrico Sangiuliano',            'Techno', NULL),
+  (45, 'Joris Voorn & Kevin de Vries',  'Techno', 'Set a dois.'),
+  (46, 'Joseph Capriati',               'Techno', NULL),
+  (47, 'Adam Beyer',                    'Techno', 'DJ sueco, fundador da Drumcode.'),
+  (48, 'She/her',                       'Techno', NULL),
+  (49, 'Grace Dahl',                    'Techno', NULL),
+  (50, 'Adiel',                         'Techno', NULL),
+  (51, 'Len Faki',                      'Techno', NULL),
+  (52, 'FJAAK',                         'Techno', NULL),
+  (53, 'Fadi Mohem',                    'Techno', NULL),
+  (54, 'Âme',                           'House',  NULL),
+  (55, 'Anfisa Letyago b2b Héctor Oaks', 'Techno', 'Set a dois.'),
+  (56, 'Ben Klock b2b Adiel',           'Techno', 'Set a dois.'),
+  (57, 'VTSS b2b Anetha',               'Techno', 'Set a dois.'),
+  (58, 'Chris Liebing b2b Speedy J',    'Techno', 'Set a dois.'),
+  (59, 'David Löhlein',                 'Techno', NULL),
+  (60, 'Lee Ann Roberts',               'Techno', NULL),
+  (61, 'Paula Temple',                  'Techno', NULL),
+  (62, 'Dax J b2b SPFDJ',               'Techno', 'Set a dois.'),
+  (63, '999999999',                     'Techno', 'Dupla italiana.'),
+  (64, 'Kobosil',                       'Techno', NULL);
+
+INSERT INTO festival_artista (id_festival, id_artista) VALUES
+  (7, 13), (7, 14), (7, 15), (7, 16), (7, 17), (7, 18), (7, 19), (7, 20), (7, 21),
+  (7, 22), (7, 23), (7, 24), (7, 25), (7, 26), (7, 27), (7, 28), (7, 29), (7, 30),
+  (8, 13), (8, 24), (8, 26), (8, 31), (8, 32), (8, 33), (8, 34), (8, 35), (8, 36),
+  (8, 37), (8, 38), (8, 39), (8, 40), (8, 41), (8, 42), (8, 43), (8, 44), (8, 45),
+  (8, 46), (8, 47), (8, 48), (8, 49), (8, 50), (8, 51), (8, 52),
+  (9, 13), (9, 26), (9, 53), (9, 54), (9, 55), (9, 56), (9, 57), (9, 58), (9, 59),
+  (9, 60), (9, 61), (9, 62), (9, 63), (9, 64);
+
+INSERT INTO atuacao (id_festival, id_palco, id_artista, inicio, fim) VALUES
+  -- NEOPOP, dia 1
+  (7,  9, 15, TIMESTAMP(@hoje + INTERVAL 40 DAY, '21:00:00'), TIMESTAMP(@hoje + INTERVAL 40 DAY, '23:00:00')),
+  (7,  9, 14, TIMESTAMP(@hoje + INTERVAL 40 DAY, '23:00:00'), TIMESTAMP(@hoje + INTERVAL 41 DAY, '01:00:00')),
+  (7,  9, 13, TIMESTAMP(@hoje + INTERVAL 41 DAY, '01:00:00'), TIMESTAMP(@hoje + INTERVAL 41 DAY, '03:00:00')),
+  (7, 10, 16, TIMESTAMP(@hoje + INTERVAL 40 DAY, '22:00:00'), TIMESTAMP(@hoje + INTERVAL 40 DAY, '23:30:00')),
+  (7, 10, 18, TIMESTAMP(@hoje + INTERVAL 40 DAY, '23:30:00'), TIMESTAMP(@hoje + INTERVAL 41 DAY, '01:00:00')),
+  (7, 10, 17, TIMESTAMP(@hoje + INTERVAL 41 DAY, '01:00:00'), TIMESTAMP(@hoje + INTERVAL 41 DAY, '03:00:00')),
+  -- NEOPOP, dia 2
+  (7,  9, 21, TIMESTAMP(@hoje + INTERVAL 41 DAY, '21:00:00'), TIMESTAMP(@hoje + INTERVAL 41 DAY, '23:00:00')),
+  (7,  9, 20, TIMESTAMP(@hoje + INTERVAL 41 DAY, '23:00:00'), TIMESTAMP(@hoje + INTERVAL 42 DAY, '01:00:00')),
+  (7,  9, 19, TIMESTAMP(@hoje + INTERVAL 42 DAY, '01:00:00'), TIMESTAMP(@hoje + INTERVAL 42 DAY, '03:00:00')),
+  (7, 10, 22, TIMESTAMP(@hoje + INTERVAL 41 DAY, '22:00:00'), TIMESTAMP(@hoje + INTERVAL 41 DAY, '23:30:00')),
+  (7, 10, 24, TIMESTAMP(@hoje + INTERVAL 41 DAY, '23:30:00'), TIMESTAMP(@hoje + INTERVAL 42 DAY, '01:00:00')),
+  (7, 10, 23, TIMESTAMP(@hoje + INTERVAL 42 DAY, '01:00:00'), TIMESTAMP(@hoje + INTERVAL 42 DAY, '03:00:00')),
+  -- NEOPOP, dia 3
+  (7,  9, 26, TIMESTAMP(@hoje + INTERVAL 42 DAY, '19:00:00'), TIMESTAMP(@hoje + INTERVAL 42 DAY, '21:00:00')),
+  (7,  9, 25, TIMESTAMP(@hoje + INTERVAL 42 DAY, '21:00:00'), TIMESTAMP(@hoje + INTERVAL 42 DAY, '23:00:00')),
+  (7,  9, 27, TIMESTAMP(@hoje + INTERVAL 42 DAY, '23:00:00'), TIMESTAMP(@hoje + INTERVAL 43 DAY, '02:00:00')),
+  (7, 10, 28, TIMESTAMP(@hoje + INTERVAL 42 DAY, '20:00:00'), TIMESTAMP(@hoje + INTERVAL 42 DAY, '21:30:00')),
+  (7, 10, 29, TIMESTAMP(@hoje + INTERVAL 42 DAY, '21:30:00'), TIMESTAMP(@hoje + INTERVAL 42 DAY, '23:00:00')),
+  (7, 10, 30, TIMESTAMP(@hoje + INTERVAL 42 DAY, '23:00:00'), TIMESTAMP(@hoje + INTERVAL 43 DAY, '01:00:00')),
+  -- Awakenings, sexta (Area V e Area X)
+  (8, 11, 31, TIMESTAMP(@hoje + INTERVAL 55 DAY, '15:00:00'), TIMESTAMP(@hoje + INTERVAL 55 DAY, '17:30:00')),
+  (8, 11, 32, TIMESTAMP(@hoje + INTERVAL 55 DAY, '17:30:00'), TIMESTAMP(@hoje + INTERVAL 55 DAY, '19:00:00')),
+  (8, 11, 33, TIMESTAMP(@hoje + INTERVAL 55 DAY, '19:00:00'), TIMESTAMP(@hoje + INTERVAL 55 DAY, '20:30:00')),
+  (8, 11, 13, TIMESTAMP(@hoje + INTERVAL 55 DAY, '20:30:00'), TIMESTAMP(@hoje + INTERVAL 55 DAY, '22:00:00')),
+  (8, 11, 34, TIMESTAMP(@hoje + INTERVAL 55 DAY, '22:00:00'), TIMESTAMP(@hoje + INTERVAL 55 DAY, '23:30:00')),
+  (8, 11, 35, TIMESTAMP(@hoje + INTERVAL 55 DAY, '23:30:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '01:00:00')),
+  (8, 12, 36, TIMESTAMP(@hoje + INTERVAL 55 DAY, '16:00:00'), TIMESTAMP(@hoje + INTERVAL 55 DAY, '18:00:00')),
+  (8, 12, 37, TIMESTAMP(@hoje + INTERVAL 55 DAY, '18:00:00'), TIMESTAMP(@hoje + INTERVAL 55 DAY, '19:30:00')),
+  (8, 12, 38, TIMESTAMP(@hoje + INTERVAL 55 DAY, '19:30:00'), TIMESTAMP(@hoje + INTERVAL 55 DAY, '21:00:00')),
+  (8, 12, 39, TIMESTAMP(@hoje + INTERVAL 55 DAY, '21:00:00'), TIMESTAMP(@hoje + INTERVAL 55 DAY, '23:00:00')),
+  (8, 12, 40, TIMESTAMP(@hoje + INTERVAL 55 DAY, '23:00:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '01:00:00')),
+  -- Awakenings, sábado
+  (8, 11, 41, TIMESTAMP(@hoje + INTERVAL 56 DAY, '13:00:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '15:00:00')),
+  (8, 11, 42, TIMESTAMP(@hoje + INTERVAL 56 DAY, '15:00:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '16:30:00')),
+  (8, 11, 43, TIMESTAMP(@hoje + INTERVAL 56 DAY, '16:30:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '18:00:00')),
+  (8, 11, 44, TIMESTAMP(@hoje + INTERVAL 56 DAY, '18:00:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '19:30:00')),
+  (8, 11, 45, TIMESTAMP(@hoje + INTERVAL 56 DAY, '19:30:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '21:30:00')),
+  (8, 11, 46, TIMESTAMP(@hoje + INTERVAL 56 DAY, '21:30:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '23:00:00')),
+  (8, 11, 47, TIMESTAMP(@hoje + INTERVAL 56 DAY, '23:00:00'), TIMESTAMP(@hoje + INTERVAL 57 DAY, '01:00:00')),
+  (8, 12, 48, TIMESTAMP(@hoje + INTERVAL 56 DAY, '13:00:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '14:45:00')),
+  (8, 12, 49, TIMESTAMP(@hoje + INTERVAL 56 DAY, '14:45:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '16:15:00')),
+  (8, 12, 50, TIMESTAMP(@hoje + INTERVAL 56 DAY, '16:15:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '18:00:00')),
+  (8, 12, 26, TIMESTAMP(@hoje + INTERVAL 56 DAY, '18:00:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '19:45:00')),
+  (8, 12, 51, TIMESTAMP(@hoje + INTERVAL 56 DAY, '19:45:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '21:30:00')),
+  (8, 12, 52, TIMESTAMP(@hoje + INTERVAL 56 DAY, '21:30:00'), TIMESTAMP(@hoje + INTERVAL 56 DAY, '23:15:00')),
+  (8, 12, 24, TIMESTAMP(@hoje + INTERVAL 56 DAY, '23:15:00'), TIMESTAMP(@hoje + INTERVAL 57 DAY, '01:00:00')),
+  -- Time Warp, Floor 1
+  (9, 13, 53, TIMESTAMP(@hoje + INTERVAL 70 DAY, '21:00:00'), TIMESTAMP(@hoje + INTERVAL 70 DAY, '22:30:00')),
+  (9, 13, 54, TIMESTAMP(@hoje + INTERVAL 70 DAY, '22:30:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '00:30:00')),
+  (9, 13, 26, TIMESTAMP(@hoje + INTERVAL 71 DAY, '00:30:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '02:30:00')),
+  (9, 13, 55, TIMESTAMP(@hoje + INTERVAL 71 DAY, '02:30:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '04:00:00')),
+  (9, 13, 56, TIMESTAMP(@hoje + INTERVAL 71 DAY, '04:00:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '05:30:00')),
+  (9, 13, 57, TIMESTAMP(@hoje + INTERVAL 71 DAY, '05:30:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '07:00:00')),
+  (9, 13, 58, TIMESTAMP(@hoje + INTERVAL 71 DAY, '07:30:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '08:30:00')),
+  -- Time Warp, Floor 2
+  (9, 14, 59, TIMESTAMP(@hoje + INTERVAL 70 DAY, '22:30:00'), TIMESTAMP(@hoje + INTERVAL 70 DAY, '23:30:00')),
+  (9, 14, 60, TIMESTAMP(@hoje + INTERVAL 70 DAY, '23:30:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '01:00:00')),
+  (9, 14, 61, TIMESTAMP(@hoje + INTERVAL 71 DAY, '01:00:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '02:30:00')),
+  (9, 14, 62, TIMESTAMP(@hoje + INTERVAL 71 DAY, '02:30:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '04:00:00')),
+  (9, 14, 13, TIMESTAMP(@hoje + INTERVAL 71 DAY, '04:00:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '05:30:00')),
+  (9, 14, 63, TIMESTAMP(@hoje + INTERVAL 71 DAY, '05:30:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '07:00:00')),
+  (9, 14, 64, TIMESTAMP(@hoje + INTERVAL 71 DAY, '07:30:00'), TIMESTAMP(@hoje + INTERVAL 71 DAY, '08:30:00'));
+
+-- Staff: o Sérgio fica nos três, a Sofia também no NEOPOP
+INSERT INTO festival_staff (id_festival, id_utilizador, associado_em, ativo) VALUES
+  (7, 4, NOW() - INTERVAL 7 DAY, TRUE),
+  (7, 5, NOW() - INTERVAL 7 DAY, TRUE),
+  (8, 4, NOW() - INTERVAL 5 DAY, TRUE),
+  (9, 4, NOW() - INTERVAL 3 DAY, TRUE);
+
+-- Inscrições: confirmadas com pagamento aprovado e uma ainda pendente
+INSERT INTO inscricao (id_inscricao, id_participante, id_festival, estado, valor,
+                       criada_em, confirmada_em, cancelada_em) VALUES
+  (19,  9, 7, 'confirmada', 105.00, NOW() - INTERVAL 12 DAY, NOW() - INTERVAL 12 DAY, NULL),
+  (20, 12, 7, 'confirmada', 105.00, NOW() - INTERVAL 10 DAY, NOW() - INTERVAL 10 DAY, NULL),
+  (21, 13, 7, 'pendente',   105.00, NOW() - INTERVAL  1 DAY, NULL, NULL),
+  (22, 14, 8, 'confirmada', 234.95, NOW() - INTERVAL  9 DAY, NOW() - INTERVAL  9 DAY, NULL),
+  (23,  8, 8, 'confirmada', 234.95, NOW() - INTERVAL  4 DAY, NOW() - INTERVAL  4 DAY, NULL),
+  (24, 12, 9, 'confirmada',  89.00, NOW() - INTERVAL  6 DAY, NOW() - INTERVAL  6 DAY, NULL),
+  (25, 13, 9, 'confirmada',  89.00, NOW() - INTERVAL  2 DAY, NOW() - INTERVAL  2 DAY, NULL);
+
+INSERT INTO pagamento (id_inscricao, metodo, resultado, valor, criado_em) VALUES
+  (19, 'mbway',      'aprovado', 105.00, NOW() - INTERVAL 12 DAY),
+  (20, 'cartao',     'aprovado', 105.00, NOW() - INTERVAL 10 DAY),
+  (22, 'cartao',     'aprovado', 234.95, NOW() - INTERVAL  9 DAY),
+  (23, 'multibanco', 'aprovado', 234.95, NOW() - INTERVAL  4 DAY),
+  (24, 'mbway',      'aprovado',  89.00, NOW() - INTERVAL  6 DAY),
+  (25, 'cartao',     'aprovado',  89.00, NOW() - INTERVAL  2 DAY);
+
+-- Bilhetes das inscrições confirmadas acima (mesma regra do bloco anterior)
+INSERT INTO bilhete (id_bilhete, id_inscricao, codigo_qr, emitido_em, revogado_em)
+SELECT i.id_inscricao, i.id_inscricao,
+       SHA2(CONCAT('bilhete-demo-', i.id_inscricao), 256),
+       i.confirmada_em, i.cancelada_em
+  FROM inscricao i
+ WHERE i.id_inscricao >= 19 AND i.confirmada_em IS NOT NULL;

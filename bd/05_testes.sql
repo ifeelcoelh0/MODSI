@@ -211,7 +211,7 @@ CALL t_valor('RN01 registo fica Participante',
 -- =====================================================================
 CALL t_valor('RN03 rascunho e desativado não são públicos',
   (SELECT COUNT(*) FROM vw_festivais_publicos WHERE id_festival IN (3, 5)), '0');
-CALL t_valor('RN03 só publicados e ativos (1, 2, 6)', (SELECT COUNT(*) FROM vw_festivais_publicos), '3');
+CALL t_valor('RN03 só publicados e ativos (1, 2, 6, 7, 8, 9)', (SELECT COUNT(*) FROM vw_festivais_publicos), '6');
 CALL t_valor('Festival esgotado sem lugares',
   (SELECT lugares_disponiveis FROM vw_festivais_publicos WHERE id_festival = 6), '0');
 CALL t_valor('Festival esgotado fechado',
