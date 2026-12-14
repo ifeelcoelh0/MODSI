@@ -57,6 +57,8 @@ class FestivalGestao extends Model
         $tam = mb_strlen($d['localizacao']);
         if ($tam < 2 || $tam > 200) {
             $erros['localizacao'] = t('validacao.texto', ['min' => 2, 'max' => 200]);
+        } elseif ($chave = Localizacao::erro($d['localizacao'])) {
+            $erros['localizacao'] = t($chave);
         }
         if (mb_strlen($d['descricao']) > 5000) {
             $erros['descricao'] = t('validacao.texto', ['min' => 0, 'max' => 5000]);

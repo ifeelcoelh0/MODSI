@@ -34,7 +34,7 @@ $campo = function (string $nome, string $rotulo, string $tipo = 'text', string $
       <?= csrf_campo() ?>
       <div class="row g-3">
         <div class="col-md-8"><?php $campo('nome', 'campo.nome', 'text', 'maxlength="160" required'); ?></div>
-        <div class="col-md-4"><?php $campo('localizacao', 'festival.localizacao', 'text', 'maxlength="200" required'); ?></div>
+        <div class="col-md-4"><?php $campo('localizacao', 'festival.localizacao', 'text', 'maxlength="200" required placeholder="' . e(t('festival.localizacao_exemplo')) . '"'); ?></div>
         <div class="col-12">
           <label class="form-label" for="descricao"><?= e(t('campo.descricao')) ?></label>
           <textarea class="form-control<?= erro_classe($erros, 'descricao') ?>" id="descricao" name="descricao" rows="3" maxlength="5000"<?= $editavel ? '' : ' disabled' ?>><?= $v('descricao') ?></textarea>

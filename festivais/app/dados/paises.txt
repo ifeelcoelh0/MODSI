@@ -1,0 +1,1225 @@
+abw|AW
+ad|AD
+ae|AE
+afeganistao|AF
+afghanistan|AF
+afg|AF
+africa do sul|ZA
+af|AF
+ago|AO
+ag|AG
+aia|AI
+ai|AI
+aland islands|AX
+ala|AX
+albania|AL
+alb|AL
+alemanha|DE
+algeria|DZ
+al|AL
+american samoa|AS
+am|AM
+andorra|AD
+and|AD
+angola|AO
+anguilla|AI
+antarctica|AQ
+antartida|AQ
+antigua and barbuda|AG
+antigua e barbuda|AG
+ao|AO
+aq|AQ
+arab republic of egypt|EG
+arabia saudita|SA
+are|AE
+argelia|DZ
+argentina|AR
+argentine republic|AR
+arg|AR
+armenia|AM
+arm|AM
+aruba|AW
+ar|AR
+asm|AS
+as|AS
+ata|AQ
+atf|TF
+atg|AG
+at|AT
+australia|AU
+austria|AT
+aus|AU
+aut|AT
+au|AU
+aw|AW
+ax|AX
+azerbaijan|AZ
+azerbaijao|AZ
+aze|AZ
+az|AZ
+bahamas|BS
+bahrain|BH
+bangladeche|BD
+bangladesh|BD
+barbados|BB
+barem|BH
+ba|BA
+bb|BB
+bdi|BI
+bd|BD
+belarus|BY
+belgica|BE
+belgium|BE
+belize|BZ
+bel|BE
+benim|BJ
+benin|BJ
+ben|BJ
+bermudas|BM
+bermuda|BM
+bes|BQ
+be|BE
+bfa|BF
+bf|BF
+bgd|BD
+bgr|BG
+bg|BG
+bhr|BH
+bhs|BS
+bhutan|BT
+bh|BH
+bielorussia|BY
+bih|BA
+birmania|MM
+bi|BI
+bj|BJ
+blm|BL
+blr|BY
+blz|BZ
+bl|BL
+bmu|BM
+bm|BM
+bn|BN
+bolivarian republic of venezuela|VE
+bolivia|BO
+bol|BO
+bosnia and herzegovina|BA
+bosnia e herzegovina|BA
+botsuana|BW
+botswana|BW
+bouvet island|BV
+bo|BO
+bq|BQ
+brasil|BR
+brazil|BR
+bra|BR
+brb|BB
+british indian ocean territory|IO
+british virgin islands|VG
+brn|BN
+brunei darussalam|BN
+brunei|BN
+br|BR
+bs|BS
+btn|BT
+bt|BT
+bulgaria|BG
+burkina faso|BF
+burundi|BI
+butao|BT
+bvt|BV
+bv|BV
+bwa|BW
+bw|BW
+by|BY
+bz|BZ
+cabo verde|CV
+caf|CF
+camaroes|CM
+cambodia|KH
+camboja|KH
+cameroon|CM
+canada|CA
+can|CA
+catar|QA
+cayman islands|KY
+cazaquistao|KZ
+ca|CA
+cck|CC
+cc|CC
+cd|CD
+central african republic|CF
+cf|CF
+cg|CG
+chade|TD
+chad|TD
+chequia|CZ
+che|CH
+chile|CL
+china|CN
+chipre|CY
+chl|CL
+chn|CN
+christmas island|CX
+ch|CH
+civ|CI
+ci|CI
+ck|CK
+cl|CL
+cmr|CM
+cm|CM
+cn|CN
+cod|CD
+cog|CG
+cok|CK
+colombia|CO
+col|CO
+commonwealth of dominica|DM
+commonwealth of the bahamas|BS
+commonwealth of the northern mariana islands|MP
+comores|KM
+comoros|KM
+comunidade da dominica|DM
+comunidade das bahamas|BS
+comunidade das ilhas marianas do norte|MP
+com|KM
+confederacao suica|CH
+congo|CG
+cook islands|CK
+coreia do norte|KP
+coreia do sul|KR
+costa do marfim|CI
+costa rica|CR
+cote d ivoire|CI
+co|CO
+cpv|CV
+cri|CR
+croacia|HR
+croatia|HR
+cr|CR
+cuba|CU
+cub|CU
+curacao|CW
+cuw|CW
+cu|CU
+cv|CV
+cw|CW
+cxr|CX
+cx|CX
+cym|KY
+cyprus|CY
+cyp|CY
+cy|CY
+czech republic|CZ
+czechia|CZ
+cze|CZ
+cz|CZ
+democratic people s republic of korea|KP
+democratic republic of sao tome and principe|ST
+democratic republic of timor leste|TL
+democratic socialist republic of sri lanka|LK
+denmark|DK
+deu|DE
+de|DE
+dinamarca|DK
+djibouti|DJ
+dji|DJ
+dj|DJ
+dk|DK
+dma|DM
+dm|DM
+dnk|DK
+dominican republic|DO
+dominica|DM
+dom|DO
+do|DO
+dza|DZ
+dz|DZ
+eastern republic of uruguay|UY
+ecuador|EC
+ecu|EC
+ec|EC
+ee|EE
+egito|EG
+egypt|EG
+egy|EG
+eg|EG
+eh|EH
+el salvador|SV
+emirados arabes unidos|AE
+equador|EC
+equatorial guinea|GQ
+eritrea|ER
+eritreia|ER
+eri|ER
+er|ER
+escocia|GB
+esh|EH
+eslovaquia|SK
+eslovenia|SI
+espanha|ES
+esp|ES
+estado da palestina|PS
+estado de israel|IL
+estado do catar|QA
+estado do kuwait|KW
+estado independente de papua nova guine|PG
+estado independente de samoa|WS
+estado plurinacional da bolivia|BO
+estados da eritreia|ER
+estados federados da micronesia|FM
+estados unidos da america|US
+estados unidos mexicanos|MX
+estados unidos|US
+estonia|EE
+est|EE
+eswatini|SZ
+es|ES
+ethiopia|ET
+eth|ET
+etiopia|ET
+et|ET
+eua|US
+faroe islands|FO
+federacao russa|RU
+federal democratic republic of ethiopia|ET
+federal democratic republic of nepal|NP
+federal republic of germany|DE
+federal republic of nigeria|NG
+federal republic of somalia|SO
+federated states of micronesia|FM
+federative republic of brazil|BR
+fiji|FJ
+filipinas|PH
+finlandia|FI
+finland|FI
+fin|FI
+fi|FI
+fji|FJ
+fj|FJ
+fk|FK
+flk|FK
+fm|FM
+fo|FO
+franca|FR
+france|FR
+fra|FR
+french guiana|GF
+french polynesia|PF
+french republic|FR
+french southern territories|TF
+fro|FO
+fr|FR
+fsm|FM
+gabao|GA
+gabonese republic|GA
+gabon|GA
+gab|GA
+gambia|GM
+gana|GH
+ga|GA
+gbr|GB
+gb|GB
+gd|GD
+georgia|GE
+geo|GE
+germany|DE
+ge|GE
+gf|GF
+ggy|GG
+gg|GG
+ghana|GH
+gha|GH
+gh|GH
+gibraltar|GI
+gib|GI
+gin|GN
+gi|GI
+glp|GP
+gl|GL
+gmb|GM
+gm|GM
+gnb|GW
+gnq|GQ
+gn|GN
+gp|GP
+gq|GQ
+gra ducado do luxemburgo|LU
+granada|GD
+grand duchy of luxembourg|LU
+grc|GR
+grd|GD
+grecia|GR
+greece|GR
+greenland|GL
+grenada|GD
+grl|GL
+gronelandia|GL
+gr|GR
+gs|GS
+gtm|GT
+gt|GT
+guadalupe|GP
+guadeloupe|GP
+guam|GU
+guatemala|GT
+guernsey|GG
+guf|GF
+guiana francesa|GF
+guiana|GY
+guine bissau|GW
+guine equatorial|GQ
+guinea bissau|GW
+guinea|GN
+guine|GN
+gum|GU
+guyana|GY
+guy|GY
+gu|GU
+gw|GW
+gy|GY
+haiti|HT
+hashemite kingdom of jordan|JO
+heard island and mcdonald islands|HM
+hellenic republic|GR
+hkg|HK
+hk|HK
+hmd|HM
+hm|HM
+hnd|HN
+hn|HN
+holanda|NL
+honduras|HN
+hong kong special administrative region of china|HK
+hong kong|HK
+hrv|HR
+hr|HR
+hti|HT
+ht|HT
+hungary|HU
+hungria|HU
+hun|HU
+hu|HU
+iceland|IS
+idn|ID
+id|ID
+iemen|YE
+ie|IE
+ilha bouvet|BV
+ilha de man|IM
+ilha heard e ilhas mcdonald|HM
+ilha natal|CX
+ilha norfolk|NF
+ilha reuniao|RE
+ilhas alanda|AX
+ilhas caimao|KY
+ilhas cocos|CC
+ilhas cook|CK
+ilhas faroe|FO
+ilhas georgia do sul e sandwich do sul|GS
+ilhas marianas do norte|MP
+ilhas marshall|MH
+ilhas menores distantes dos estados unidos|UM
+ilhas salomao|SB
+ilhas turcas e caicos|TC
+ilhas virgens britanicas|VG
+ilhas virgens dos estados unidos|VI
+il|IL
+imn|IM
+im|IM
+independent state of papua new guinea|PG
+independent state of samoa|WS
+india|IN
+indonesia|ID
+ind|IN
+inglaterra|GB
+in|IN
+iot|IO
+io|IO
+iq|IQ
+iran|IR
+irao|IR
+iraque|IQ
+iraq|IQ
+ireland|IE
+irlanda do norte|GB
+irlanda|IE
+irl|IE
+irn|IR
+irq|IQ
+ir|IR
+islamic republic of afghanistan|AF
+islamic republic of iran|IR
+islamic republic of mauritania|MR
+islamic republic of pakistan|PK
+islandia|IS
+isle of man|IM
+isl|IS
+israel|IL
+isr|IL
+is|IS
+italian republic|IT
+italia|IT
+italy|IT
+ita|IT
+it|IT
+jamaica|JM
+jam|JM
+japan|JP
+japao|JP
+jersey|JE
+jey|JE
+je|JE
+jm|JM
+jordania|JO
+jordan|JO
+jor|JO
+jo|JO
+jpn|JP
+jp|JP
+kazakhstan|KZ
+kaz|KZ
+kenya|KE
+ken|KE
+ke|KE
+kgz|KG
+kg|KG
+khm|KH
+kh|KH
+kingdom of bahrain|BH
+kingdom of belgium|BE
+kingdom of bhutan|BT
+kingdom of cambodia|KH
+kingdom of denmark|DK
+kingdom of eswatini|SZ
+kingdom of lesotho|LS
+kingdom of morocco|MA
+kingdom of norway|NO
+kingdom of saudi arabia|SA
+kingdom of spain|ES
+kingdom of sweden|SE
+kingdom of thailand|TH
+kingdom of the netherlands|NL
+kingdom of tonga|TO
+kiribati|KI
+kir|KI
+ki|KI
+km|KM
+kna|KN
+kn|KN
+kor|KR
+kosovo|XK
+kp|KP
+kr|KR
+kuwait|KW
+kwt|KW
+kw|KW
+kyrgyz republic|KG
+kyrgyzstan|KG
+ky|KY
+kz|KZ
+lao people s democratic republic|LA
+laos|LA
+lao|LA
+latvia|LV
+la|LA
+lbn|LB
+lbr|LR
+lby|LY
+lb|LB
+lca|LC
+lc|LC
+lebanese republic|LB
+lebanon|LB
+lesotho|LS
+lesoto|LS
+letonia|LV
+libano|LB
+liberia|LR
+libia|LY
+libya|LY
+liechtenstein|LI
+lie|LI
+lithuania|LT
+lituania|LT
+li|LI
+lka|LK
+lk|LK
+lr|LR
+lso|LS
+ls|LS
+ltu|LT
+lt|LT
+luxembourg|LU
+luxemburgo|LU
+lux|LU
+lu|LU
+lva|LV
+lv|LV
+ly|LY
+macao special administrative region of china|MO
+macao|MO
+macau|MO
+macedonia do norte|MK
+mac|MO
+madagascar|MG
+maf|MF
+malasia|MY
+malawi|MW
+malaysia|MY
+maldivas|MV
+maldives|MV
+mali|ML
+malta|MT
+marrocos|MA
+marshall islands|MH
+martinica|MQ
+martinique|MQ
+mar|MA
+mauricia|MU
+mauritania|MR
+mauritius|MU
+mayotte|YT
+ma|MA
+mco|MC
+mc|MC
+mda|MD
+mdg|MG
+mdv|MV
+md|MD
+mexico|MX
+mex|MX
+me|ME
+mf|MF
+mg|MG
+mhl|MH
+mh|MH
+mkd|MK
+mk|MK
+mli|ML
+mlt|MT
+ml|ML
+mmr|MM
+mm|MM
+mne|ME
+mng|MN
+mnp|MP
+mn|MN
+mocambique|MZ
+moldavia|MD
+moldova|MD
+monaco|MC
+mongolia|MN
+monserrate|MS
+montenegro|ME
+montserrat|MS
+morocco|MA
+mozambique|MZ
+moz|MZ
+mo|MO
+mp|MP
+mq|MQ
+mrt|MR
+mr|MR
+msr|MS
+ms|MS
+mtq|MQ
+mt|MT
+mus|MU
+mu|MU
+mv|MV
+mwi|MW
+mw|MW
+mx|MX
+myanmar|MM
+mys|MY
+myt|YT
+my|MY
+mz|MZ
+namibia|NA
+nam|NA
+nauru|NR
+na|NA
+ncl|NC
+nc|NC
+nepal|NP
+ner|NE
+netherlands|NL
+new caledonia|NC
+new zealand|NZ
+ne|NE
+nfk|NF
+nf|NF
+nga|NG
+ng|NG
+nicaragua|NI
+nic|NI
+nigeria|NG
+niger|NE
+niue|NU
+niu|NU
+ni|NI
+nld|NL
+nl|NL
+norfolk island|NF
+north korea|KP
+north macedonia|MK
+northern mariana islands|MP
+noruega|NO
+norway|NO
+nor|NO
+nova caledonia|NC
+nova zelandia|NZ
+no|NO
+npl|NP
+np|NP
+nru|NR
+nr|NR
+nu|NU
+nzl|NZ
+nz|NZ
+oman|OM
+oma|OM
+omn|OM
+om|OM
+pais de gales|GB
+paises baixos|NL
+pakistan|PK
+pak|PK
+palau|PW
+panama|PA
+pan|PA
+papua new guinea|PG
+papua nova guine|PG
+paquistao|PK
+paraguai|PY
+paraguay|PY
+pa|PA
+pcn|PN
+people s democratic republic of algeria|DZ
+people s republic of bangladesh|BD
+people s republic of china|CN
+peru|PE
+per|PE
+pe|PE
+pf|PF
+pg|PG
+philippines|PH
+phl|PH
+ph|PH
+pitcairn|PN
+pk|PK
+plurinational state of bolivia|BO
+plw|PW
+pl|PL
+pm|PM
+png|PG
+pn|PN
+poland|PL
+polinesia francesa|PF
+polonia|PL
+pol|PL
+porto rico|PR
+portugal|PT
+portuguese republic|PT
+principado de andorra|AD
+principado do liechtenstein|LI
+principado do monaco|MC
+principality of andorra|AD
+principality of liechtenstein|LI
+principality of monaco|MC
+pri|PR
+prk|KP
+prt|PT
+pry|PY
+pr|PR
+pse|PS
+ps|PS
+pt|PT
+puerto rico|PR
+pw|PW
+pyf|PF
+py|PY
+qatar|QA
+qat|QA
+qa|QA
+quenia|KE
+quirguistao|KG
+reino da arabia saudita|SA
+reino da belgica|BE
+reino da dinamarca|DK
+reino da noruega|NO
+reino da suazilandia|SZ
+reino da suecia|SE
+reino da tailandia|TH
+reino de espanha|ES
+reino de marrocos|MA
+reino de tonga|TO
+reino do barem|BH
+reino do butao|BT
+reino do camboja|KH
+reino do lesoto|LS
+reino dos paises baixos|NL
+reino hachemita da jordania|JO
+reino unido da gra bretanha e irlanda do norte|GB
+reino unido|GB
+republic of albania|AL
+republic of angola|AO
+republic of armenia|AM
+republic of austria|AT
+republic of azerbaijan|AZ
+republic of belarus|BY
+republic of benin|BJ
+republic of bosnia and herzegovina|BA
+republic of botswana|BW
+republic of bulgaria|BG
+republic of burundi|BI
+republic of cabo verde|CV
+republic of cameroon|CM
+republic of chad|TD
+republic of chile|CL
+republic of colombia|CO
+republic of costa rica|CR
+republic of cote d ivoire|CI
+republic of croatia|HR
+republic of cuba|CU
+republic of cyprus|CY
+republic of djibouti|DJ
+republic of ecuador|EC
+republic of el salvador|SV
+republic of equatorial guinea|GQ
+republic of estonia|EE
+republic of fiji|FJ
+republic of finland|FI
+republic of ghana|GH
+republic of guatemala|GT
+republic of guinea bissau|GW
+republic of guinea|GN
+republic of guyana|GY
+republic of haiti|HT
+republic of honduras|HN
+republic of iceland|IS
+republic of india|IN
+republic of indonesia|ID
+republic of iraq|IQ
+republic of kazakhstan|KZ
+republic of kenya|KE
+republic of kiribati|KI
+republic of latvia|LV
+republic of liberia|LR
+republic of lithuania|LT
+republic of madagascar|MG
+republic of malawi|MW
+republic of maldives|MV
+republic of mali|ML
+republic of malta|MT
+republic of mauritius|MU
+republic of moldova|MD
+republic of mozambique|MZ
+republic of myanmar|MM
+republic of namibia|NA
+republic of nauru|NR
+republic of nicaragua|NI
+republic of north macedonia|MK
+republic of palau|PW
+republic of panama|PA
+republic of paraguay|PY
+republic of peru|PE
+republic of poland|PL
+republic of san marino|SM
+republic of senegal|SN
+republic of serbia|RS
+republic of seychelles|SC
+republic of sierra leone|SL
+republic of singapore|SG
+republic of slovenia|SI
+republic of south africa|ZA
+republic of south sudan|SS
+republic of suriname|SR
+republic of tajikistan|TJ
+republic of the congo|CG
+republic of the gambia|GM
+republic of the marshall islands|MH
+republic of the niger|NE
+republic of the philippines|PH
+republic of the sudan|SD
+republic of trinidad and tobago|TT
+republic of tunisia|TN
+republic of turkiye|TR
+republic of uganda|UG
+republic of uzbekistan|UZ
+republic of vanuatu|VU
+republic of yemen|YE
+republic of zambia|ZM
+republic of zimbabwe|ZW
+republica arabe do egito|EG
+republica arabe siria|SY
+republica argentina|AR
+republica bolivariana da venezuela|VE
+republica centro africana|CF
+republica checa|CZ
+republica da africa do sul|ZA
+republica da albania|AL
+republica da armenia|AM
+republica da austria|AT
+republica da bielorussia|BY
+republica da birmania|MM
+republica da bosnia herzegovina|BA
+republica da bulgaria|BG
+republica da colombia|CO
+republica da costa do marfim|CI
+republica da costa rica|CR
+republica da croacia|HR
+republica da eslovenia|SI
+republica da estonia|EE
+republica da finlandia|FI
+republica da gambia|GM
+republica da guatemala|GT
+republica da guiana|GY
+republica da guine bissau|GW
+republica da guine equatorial|GQ
+republica da guine|GN
+republica da india|IN
+republica da indonesia|ID
+republica da islandia|IS
+republica da letonia|LV
+republica da liberia|LR
+republica da lituania|LT
+republica da macedonia do norte|MK
+republica da moldavia|MD
+republica da namibia|NA
+republica da nicaragua|NI
+republica da polonia|PL
+republica da serra leoa|SL
+republica da servia|RS
+republica da tunisia|TN
+republica da turquia|TR
+republica da zambia|ZM
+republica das fiji|FJ
+republica das filipinas|PH
+republica das honduras|HN
+republica das ilhas marshall|MH
+republica das maldivas|MV
+republica das seychelles|SC
+republica de angola|AO
+republica de cabo verde|CV
+republica de chipre|CY
+republica de cuba|CU
+republica de el salvador|SV
+republica de kiribati|KI
+republica de madagascar|MG
+republica de malta|MT
+republica de mauricias|MU
+republica de mocambique|MZ
+republica de nauru|NR
+republica de palau|PW
+republica de san marino|SM
+republica de singapura|SG
+republica de trinidade e tobago|TT
+republica de vanuatu|VU
+republica democratica de sao tome e principe|ST
+republica democratica de timor leste|TL
+republica democratica e popular da argelia|DZ
+republica democratica federal da etiopia|ET
+republica democratica federal do nepal|NP
+republica democratica popular do laos|LA
+republica democratica socialista do sri lanka|LK
+republica do azerbaijao|AZ
+republica do benim|BJ
+republica do botsuana|BW
+republica do burundi|BI
+republica do cazaquistao|KZ
+republica do chade|TD
+republica do chile|CL
+republica do congo|CG
+republica do djibouti|DJ
+republica do equador|EC
+republica do gana|GH
+republica do haiti|HT
+republica do iemen|YE
+republica do iraque|IQ
+republica do libano|LB
+republica do malawi|MW
+republica do mali|ML
+republica do niger|NE
+republica do panama|PA
+republica do paraguai|PY
+republica do peru|PE
+republica do quenia|KE
+republica do quirgistao|KG
+republica do ruanda|RW
+republica do senegal|SN
+republica do sudao do sul|SS
+republica do sudao|SD
+republica do suriname|SR
+republica do tajiquistao|TJ
+republica do uganda|UG
+republica do uzbequistao|UZ
+republica do zimbabue|ZW
+republica dominicana|DO
+republica dos camaroes|CM
+republica eslovaca|SK
+republica federal da alemanha|DE
+republica federal da nigeria|NG
+republica federal da somalia|SO
+republica federativa do brasil|BR
+republica francesa|FR
+republica gabonesa|GA
+republica helenica|GR
+republica islamica da mauritania|MR
+republica islamica do afeganistao|AF
+republica islamica do irao|IR
+republica islamica do paquistao|PK
+republica italiana|IT
+republica oriental do uruguai|UY
+republica popular da china|CN
+republica popular democratica da coreia|KP
+republica popular do bangladeche|BD
+republica portuguesa|PT
+republica socialista do vietname|VN
+republica togolesa|TG
+republica unida da tanzania|TZ
+reunion|RE
+reu|RE
+re|RE
+romania|RO
+romenia|RO
+rou|RO
+ro|RO
+rs|RS
+ruanda|RW
+russian federation|RU
+russia|RU
+rus|RU
+ru|RU
+rwanda|RW
+rwandese republic|RW
+rwa|RW
+rw|RW
+saara ocidental|EH
+saint barthelemy|BL
+saint kitts and nevis|KN
+saint lucia|LC
+saint pierre and miquelon|PM
+saint pierre e miquelon|PM
+saint vincent and the grenadines|VC
+samoa americana|AS
+samoa|WS
+san marino|SM
+santa lucia|LC
+sao cristovao e nevis|KN
+sao tome and principe|ST
+sao tome e principe|ST
+sao vicente e granadinas|VC
+saudi arabia|SA
+sau|SA
+sa|SA
+sb|SB
+sc|SC
+sdn|SD
+sd|SD
+senegal|SN
+sen|SN
+serbia|RS
+serra leoa|SL
+servia|RS
+seychelles|SC
+se|SE
+sgp|SG
+sgs|GS
+sg|SG
+shn|SH
+sh|SH
+sierra leone|SL
+singapore|SG
+singapura|SG
+siria|SY
+si|SI
+sjm|SJ
+sj|SJ
+sk|SK
+slb|SB
+sle|SL
+slovak republic|SK
+slovakia|SK
+slovenia|SI
+slv|SV
+sl|SL
+smr|SM
+sm|SM
+sn|SN
+socialist republic of viet nam|VN
+solomon islands|SB
+somalia|SO
+som|SO
+south africa|ZA
+south georgia and the south sandwich islands|GS
+south korea|KR
+south sudan|SS
+so|SO
+spain|ES
+spm|PM
+srb|RS
+sri lanka|LK
+sr|SR
+ssd|SS
+ss|SS
+state of israel|IL
+state of kuwait|KW
+state of qatar|QA
+stp|ST
+st|ST
+suazilandia|SZ
+sudan|SD
+sudao do sul|SS
+sudao|SD
+suecia|SE
+suica|CH
+sultanate of oman|OM
+sultanato de oma|OM
+suriname|SR
+sur|SR
+svalbard and jan mayen|SJ
+svalbard e jan mayen|SJ
+svk|SK
+svn|SI
+sv|SV
+sweden|SE
+swe|SE
+swiss confederation|CH
+switzerland|CH
+swz|SZ
+sxm|SX
+sx|SX
+syc|SC
+syrian arab republic|SY
+syria|SY
+syr|SY
+sy|SY
+sz|SZ
+tailandia|TH
+taiwan|TW
+tajikistan|TJ
+tajiquistao|TJ
+tanzania|TZ
+tca|TC
+tcd|TD
+tc|TC
+td|TD
+territorio britanico do oceano indico|IO
+territorios franceses do sul|TF
+tf|TF
+tgo|TG
+tg|TG
+thailand|TH
+tha|TH
+the state of eritrea|ER
+the state of palestine|PS
+th|TH
+timor leste|TL
+tjk|TJ
+tj|TJ
+tkl|TK
+tkm|TM
+tk|TK
+tls|TL
+tl|TL
+tm|TM
+tn|TN
+togolese republic|TG
+togo|TG
+tokelau|TK
+tonga|TO
+ton|TO
+to|TO
+trindade e tobago|TT
+trinidad and tobago|TT
+tr|TR
+tto|TT
+tt|TT
+tunisia|TN
+tun|TN
+turkiye|TR
+turkmenistan|TM
+turks and caicos islands|TC
+turquemenistao|TM
+turquia|TR
+tur|TR
+tuvalu|TV
+tuv|TV
+tv|TV
+twn|TW
+tw|TW
+tza|TZ
+tz|TZ
+ua|UA
+ucrania|UA
+uganda|UG
+uga|UG
+ug|UG
+ukraine|UA
+ukr|UA
+uk|GB
+umi|UM
+um|UM
+uniao das comores|KM
+union of the comoros|KM
+united arab emirates|AE
+united kingdom of great britain and northern ireland|GB
+united kingdom|GB
+united mexican states|MX
+united republic of tanzania|TZ
+united states minor outlying islands|UM
+united states of america|US
+united states|US
+uruguai|UY
+uruguay|UY
+ury|UY
+usa|US
+us|US
+uy|UY
+uzbekistan|UZ
+uzbequistao|UZ
+uzb|UZ
+uz|UZ
+vanuatu|VU
+vaticano|VA
+vat|VA
+va|VA
+vct|VC
+vc|VC
+venezuela|VE
+ven|VE
+ve|VE
+vgb|VG
+vg|VG
+viet nam|VN
+vietname|VN
+vietnam|VN
+virgin islands of the united states|VI
+vir|VI
+vi|VI
+vnm|VN
+vn|VN
+vut|VU
+vu|VU
+wallis and futuna|WF
+wallis e futuna|WF
+western sahara|EH
+wf|WF
+wlf|WF
+wsm|WS
+ws|WS
+yemen|YE
+yem|YE
+ye|YE
+yt|YT
+zaf|ZA
+zambia|ZM
+za|ZA
+zimbabue|ZW
+zimbabwe|ZW
+zmb|ZM
+zm|ZM
+zwe|ZW
+zw|ZW
