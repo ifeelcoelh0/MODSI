@@ -29,9 +29,9 @@ $menus = [
 
 <nav class="navbar navbar-expand-lg navbar-dark navbar-festival sticky-top">
   <div class="container">
-    <a class="navbar-brand fw-semibold" href="<?= e(url()) ?>">
-      <i class="bi bi-music-note-beamed"></i> <?= e(t('app.nome')) ?>
-    </a>
+    <span class="navbar-brand fw-semibold">
+      <i class="bi bi-music-note-beamed"></i> MODSI
+    </span>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
             aria-controls="menu" aria-expanded="false" aria-label="<?= e(t('menu.abrir')) ?>">
       <span class="navbar-toggler-icon"></span>
