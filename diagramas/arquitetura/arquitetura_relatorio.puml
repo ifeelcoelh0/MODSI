@@ -12,14 +12,14 @@ title Diagrama de Arquitetura — Plataforma de Gestao de Festivais
 
 package "Cliente (Browser)" #DBEAFE {
     actor "Utilizador" as U
-    component "Bootstrap 5  |  app.js (AJAX)  |  qrcodejs  |  html5-qrcode" as CLIENT_LIBS
+    component "Bootstrap 5  |  app.js (AJAX)  |  qrcodejs  |  html5-qrcode  |  Chart.js" as CLIENT_LIBS
 }
 
 package "Servidor Web (Apache / PHP 8)" #DCFCE7 {
 
     component "index.php\n(Front Controller)" as FC
 
-    component "App.php (Router)\nAuth · Csrf · Lang · Validacao · helpers" as CORE
+    component "App.php (Router)\nAuth · Csrf · Lang · Validacao · Localizacao · helpers" as CORE
 
     package "app/controllers" #F0FDF4 {
         component "FestivaisController  |  AuthController  |  ParticipanteController\nOrganizadorController  |  StaffController  |  AdminController  |  PerfilController" as CTRL

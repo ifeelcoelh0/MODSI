@@ -31,7 +31,7 @@ repeat while (Dados validos?) is (Nao)
 while (Organizador pretende editar?) is (Sim)
   :Preenche formulario de edicao;
   :Submete alteracoes;
-  :Validar dados +\nCapacidade >= inscricoes confirmadas?;
+  :Validar dados +\nestado em (rascunho, publicado) +\ncapacidade >= inscricoes confirmadas?;
   if (Validacao OK?) then (Nao)
     :Mostrar erro\n(CAPACIDADE_ABAIXO_CONFIRMADAS\nou dados invalidos);
   else (Sim)
@@ -41,7 +41,7 @@ while (Organizador pretende editar?) is (Sim)
 endwhile (Nao)
 
 if (Organizador pretende publicar?) then (Nao)
-  #Grey:Festival permanece em rascunho;
+  #Grey:Festival permanece em rascunho\n(tambem pode ser cancelado);
   stop
 else (Sim)
   if (Estado atual = 'rascunho'?) then (Nao)

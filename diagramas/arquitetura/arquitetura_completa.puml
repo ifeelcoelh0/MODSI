@@ -15,7 +15,8 @@ package "Cliente (Browser)" #DBEAFE {
     component "Bootstrap 5\n(HTML + CSS)" as BS
     component "assets/js/app.js\n(AJAX - filtros de festivais)" as JS
     component "qrcodejs\n(gerar QR - UC13)" as QR1
-    component "html5-qrcode\n(ler QR - UC20)" as QR2
+    component "html5-qrcode\n(ler QR - UC24)" as QR2
+    component "Chart.js\n(graficos - UC21, UC31)" as CHART
 }
 
 package "Servidor Web (Apache / PHP 8)" #DCFCE7 {
@@ -31,6 +32,7 @@ package "Servidor Web (Apache / PHP 8)" #DCFCE7 {
         component "Lang.php\n(PT / EN)" as LANG
         component "Database.php\n(PDO singleton)" as DB2
         component "Validacao.php" as VAL
+        component "Localizacao.php\n(localidades e paises)" as LOC
         component "NegocioException.php" as NEG
         component "helpers.php\n(e, t, flash, url...)" as HLP
     }
@@ -103,13 +105,14 @@ BASE_M --> DB2  : "pdo()"
 DB2    --> T    : "PDO / utf8mb4"
 DB2    --> VW   : "PDO / utf8mb4"
 HLP    --> LANG : "t('chave')"
-C3     --> VAL  : "Validacao::dataHora()"
-C4     --> VAL
+C4     --> VAL  : "Validacao::dataHora()"
+M2     --> LOC  : "Localizacao::erro()"
 M2     --> NEG  : "throw NegocioException"
 M3     --> NEG
 
 ' --- Controllers -> Models ---
 C1 --> M1
+C2 --> M5
 C3 --> M3
 C4 --> M2
 C4 --> M4
@@ -119,6 +122,8 @@ C7 --> M5
 
 ' --- Controllers -> Views ---
 C1 --> V2
+C2 --> V2
+C7 --> V2
 C3 --> V2
 C4 --> V2
 C5 --> V2
@@ -130,6 +135,7 @@ V1 --> U : "HTTP Response (HTML)"
 BS  ..> U : CDN
 QR1 ..> U : CDN
 QR2 ..> U : CDN
+CHART ..> U : CDN
 JS  ..> U : assets/js
 
 @enduml

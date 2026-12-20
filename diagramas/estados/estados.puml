@@ -44,8 +44,8 @@ note right of rascunho
 end note
 
 note right of publicado
-  Visitantes e Participantes\nveem o festival na listagem.
-  Inscricoes condicionadas\npelas datas definidas.
+  Visitantes e Participantes\nveem o festival na listagem,\nse o Admin o mantiver ativo (UC30).
+  Inscricoes condicionadas pelas datas\ndefinidas e pelo fecho manual (UC32).
 end note
 
 note bottom of cancelado
