@@ -41,3 +41,13 @@ O `bd/05_testes.sql` deve correr antes dos testes HTTP, ou então depois de repo
 No fim o script sai com código 0 se passou tudo e 1 se alguma coisa falhou.
 
 O `resultado.txt` tem o resultado da última vez que corremos os testes.
+
+## Desempenho
+
+O `desempenho.py` mede os tempos da Tabela 6.3 do relatório. Acrescenta 1000 festivais publicados, faz 30 pedidos a cada página (lista, página 50, pesquisa e filtro por AJAX, detalhe) e mostra a média, o máximo e o tamanho de cada resposta. No fim apaga os festivais que acrescentou.
+
+```bash
+python3 testes/desempenho.py --url http://127.0.0.1:8000/index.php --bd festivais --utilizador festivais --password ...
+```
+
+Precisa do `requests` e do cliente `mysql`. Os tempos dependem da máquina; a ordem de grandeza deve ser a mesma.
