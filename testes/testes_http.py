@@ -297,7 +297,11 @@ def testes_router_e_publico(base):
     r = v.get("festivais/index", ajax=True, pesquisa="zzzz-nao-existe")
     teste("UC02", "pesquisa sem resultados mostra mensagem", r.status == 200 and not r.tem("Atlântico Fest"))
 
-    r = v.get("festivais/index", ajax=True, data_de="2027-01-01", data_ate="2027-12-31")
+    # Datas relativas a hoje, como as dos dados de exemplo: o Atlântico Fest começa
+    # daqui a 30 dias e o Acústico no Jardim daqui a 15.
+    hoje = datetime.now().date()
+    r = v.get("festivais/index", ajax=True, data_de=str(hoje + timedelta(days=25)),
+              data_ate=str(hoje + timedelta(days=35)))
     teste("UC03", "filtro por data devolve só festivais desse intervalo",
           r.tem("Atlântico Fest") and not r.tem("Acústico no Jardim"))
     r = v.get("festivais/index", data_de="2027-02-01", data_ate="2027-01-01")
